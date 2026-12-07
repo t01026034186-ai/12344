@@ -1,0 +1,2281 @@
+<!-- ... existing code ... -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 반 아트 빌딩 · 동물의 숲 감성 학생 전시장</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ac-cream: #fdf7ea;
+      --ac-parchment: #f4e8d1;
+      --ac-wood: #8c5d32;
+      --ac-wood-dark: #5c3c1e;
+      --ac-leaf: #52b788;
+      --ac-leaf-dark: #2d6a4f;
+      --ac-ink: #3b2f2f;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--ac-cream);
+      color: var(--ac-ink);
+      background-image:
+        radial-gradient(#e7d5b5 1.25px, transparent 1.25px),
+        radial-gradient(#e7d5b5 1.25px, var(--ac-cream) 1.25px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      overflow-x: hidden;
+    }
+
+    .font-hand {
+      font-family: 'Gaegu', 'Noto Sans KR', cursive, sans-serif;
+    }
+
+    .ac-card {
+      background: #fffdf9;
+      border: 3px solid #dcc6a1;
+      border-radius: 24px;
+      box-shadow: 0 6px 0 #e6d3b3, 0 12px 24px rgba(92, 60, 30, 0.08);
+    }
+
+    .ac-btn {
+      border-radius: 9999px;
+      font-weight: 700;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      box-shadow: 0 3px 0 rgba(75, 50, 24, 0.18);
+    }
+
+    .ac-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 rgba(75, 50, 24, 0.22);
+    }
+
+    .ac-btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 rgba(75, 50, 24, 0.18);
+    }
+
+    .gallery-wall {
+      background: linear-gradient(180deg, #f7ecd6 0%, #efe0c2 68%, #d4a373 68%, #bc8a5f 100%);
+      border: 3px solid #c9ad82;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-wall::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 68%;
+      height: 10px;
+      background: #8c5d32;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      pointer-events: none;
+    }
+
+    .frame-wood {
+      background: linear-gradient(135deg, #b07d4f, #7f5539);
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(59, 47, 47, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+      border: 2px solid #582f0e;
+    }
+
+    .frame-gold {
+      background: linear-gradient(135deg, #ffd166, #e09f3e, #b67617);
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(120, 80, 10, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.65);
+      border: 2px solid #9c6615;
+    }
+
+    .frame-white {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(59, 47, 47, 0.16), inset 0 0 0 1px #e5e7eb;
+      border: 2px solid #cbd5e1;
+    }
+
+    .frame-pastel {
+      background: linear-gradient(135deg, #ffc8dd, #bde0fe, #caffbf);
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 8px 16px rgba(90, 75, 110, 0.2);
+      border: 2px solid #9d8189;
+    }
+
+    .frame-black {
+      background: linear-gradient(135deg, #3f3d56, #1e1d2b);
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(24, 24, 36, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.18);
+      border: 2px solid #14131d;
+    }
+
+    .spotlight-cone {
+      background: radial-gradient(ellipse at top, rgba(255, 250, 210, 0.72) 0%, rgba(255, 250, 210, 0) 72%);
+      pointer-events: none;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #d5bc94;
+      border-radius: 9999px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f5ebd6;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- 상단 네비게이션 및 건물 헤더 -->
+  <header class="sticky top-0 z-30 bg-[#fffaf0]/95 backdrop-blur border-b-3 border-[#dec7a2] shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-[#52b788] border-2 border-[#2d6a4f] flex items-center justify-center text-2xl shadow-sm shrink-0">
+          🍃
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-[#3b2f2f]">우리 반 아트 빌딩</h1>
+            <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-[#e9f5db] text-[#2d6a4f] border border-[#95d5b2]">
+              학생 창작 전시장
+            </span>
+          </div>
+          <p class="text-xs text-[#7a6350] hidden sm:block">
+            나만의 동숲 캐릭터와 전시장을 꾸미고, 그림을 촬영·설치하며 친구들과 방명록을 남겨보세요!
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-building-overview" type="button" class="ac-btn px-3.5 py-2 text-xs sm:text-sm bg-[#d8f3dc] text-[#1b4332] border-2 border-[#52b788]">
+          🏢 건물 전체 보기
+        </button>
+        <button id="btn-open-new-room" type="button" class="ac-btn px-3.5 py-2 text-xs sm:text-sm bg-[#ffd166] text-[#4a3200] border-2 border-[#d49b1a]">
+          ➕ 새 작가 등록
+        </button>
+        <button id="btn-export-json" type="button" class="ac-btn px-3.5 py-2 text-xs sm:text-sm bg-[#e0f2fe] text-[#075985] border-2 border-[#38bdf8]">
+          ⬇️ 전체 데이터 저장(파일)
+        </button>
+        <label for="input-import-json" class="ac-btn cursor-pointer px-3.5 py-2 text-xs sm:text-sm bg-[#fef3c7] text-[#92400e] border-2 border-[#f59e0b]">
+          ⬆️ 저장 파일 불러오기
+        </label>
+        <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+    </div>
+
+    <!-- 건물 층별/호실별 내비게이션 바 -->
+    <div class="bg-[#f6ebd7] border-t-2 border-[#e6d5b8]">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto custom-scroll" id="building-nav">
+        <!-- JS로 층/호실 탭 렌더링 -->
+      </div>
+    </div>
+  </header>
+
+  <!-- 건물 전체 보기 섹션 (토글 모드) -->
+  <section id="building-overview-section" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-5">
+    <div class="ac-card p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-[#f0e3cb]">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#d8f3dc] text-[#1b4332] border border-[#74c69d] mb-1">
+            <span>🏢</span>
+            <span>BUILDING OVERVIEW · 1F ~ 5F</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#3b2f2f]">우리 반 아트 빌딩 · 전체 층별 전시장 보기</h2>
+          <p class="text-xs sm:text-sm text-[#78614e] mt-0.5">
+            건물 전체 층(1층~5층)과 호실에 등록된 작가를 한눈에 살펴보고, 카드를 눌러 전시장 입장·구경·방명록 작성을 할 수 있어요.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btn-overview-add-room" type="button" class="ac-btn px-3.5 py-2 text-xs sm:text-sm bg-[#ffd166] text-[#4a3200] border-2 border-[#d49b1a]">
+            ➕ 새 작가 등록
+          </button>
+          <button id="btn-close-overview" type="button" class="ac-btn px-3.5 py-2 text-xs sm:text-sm bg-[#fffdf9] text-[#4b382a] border-2 border-[#cbb28b]">
+            선택 호실로 돌아가기
+          </button>
+        </div>
+      </div>
+
+      <div id="building-overview-floors" class="mt-5 space-y-6">
+        <!-- JS로 1층~5층 카드 렌더링 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 메인 콘텐츠: 좌측 전시장·방명록·교사 평가 메모, 우측 캐릭터·작품·액자 스튜디오 -->
+  <main id="main-workspace" class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- 좌측 영역 (7컬럼): 현재 선택된 전시장 뷰 + 방명록 + 교사 평가 메모 -->
+    <section class="lg:col-span-7 flex flex-col gap-6">
+
+      <!-- 현재 전시장 헤더 카드 -->
+      <div class="ac-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div id="room-header-avatar" class="w-16 h-16 rounded-2xl overflow-hidden border-3 border-[#d8be94] bg-[#e9f5db] shrink-0 shadow-inner"></div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="room-floor-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#d8f3dc] text-[#1b4332] border border-[#74c69d]">
+                  1층 · 101호
+                </span>
+                <span id="room-owner-badge" class="text-xs font-bold text-[#8c5d32]">작가: -</span>
+              </div>
+              <h2 id="room-title-display" class="text-xl sm:text-2xl font-extrabold text-[#3b2f2f] mt-0.5">
+                전시장을 등록해주세요
+              </h2>
+              <p id="room-motto-display" class="text-xs sm:text-sm text-[#78614e] mt-0.5">
+                상단 '➕ 새 작가 등록' 버튼으로 나만의 전시관과 작품을 만들어보세요.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-prev-room" type="button" class="ac-btn px-3 py-2 text-xs bg-[#f5ebd6] text-[#5c4738] border-2 border-[#d5bc94]" title="이전 호실">
+              ◀ 이전 호실
+            </button>
+            <button id="btn-next-room" type="button" class="ac-btn px-3 py-2 text-xs bg-[#f5ebd6] text-[#5c4738] border-2 border-[#d5bc94]" title="다음 호실">
+              다음 호실 ▶
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 전시장 내부 벽면 & 작품 전시 공간 -->
+      <div class="ac-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🖼️</span>
+            <h3 class="font-extrabold text-base sm:text-lg text-[#3b2f2f]">전시장 벽면 (작품 3점 배치)</h3>
+          </div>
+          <span class="text-xs font-medium text-[#7c6450] bg-[#f7eedc] px-3 py-1 rounded-full border border-[#e3d0b0]">
+            액자를 누르면 크게 보기 · 빈 벽면을 누르면 작품 설치
+          </span>
+        </div>
+
+        <div id="room-gallery-wall" class="gallery-wall p-4 sm:p-6 min-h-[390px] flex flex-col justify-between">
+          <!-- 3개 벽면 슬롯 (좌측 벽 / 중앙 메인 벽 / 우측 벽) -->
+          <div id="gallery-slots-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-3 items-center my-auto z-10 py-2">
+            <!-- JS로 렌더링 -->
+          </div>
+
+          <!-- 전시장 바닥 위 작가 캐릭터 안내 바 -->
+          <div class="relative z-10 mt-4 pt-2 flex items-end justify-between gap-3">
+            <div class="flex items-center gap-2.5 bg-[#fffdf9]/95 border-2 border-[#c8a97e] rounded-2xl px-3 py-2 shadow-sm">
+              <div id="room-floor-character" class="w-12 h-12 rounded-xl overflow-hidden border border-[#d8be94] shrink-0"></div>
+              <div>
+                <div id="floor-char-name" class="text-xs font-extrabold text-[#2d6a4f]">작가</div>
+                <div id="floor-char-bubble" class="font-hand text-base sm:text-lg leading-tight text-[#3b2f2f]">
+                  "전시장에 놀러 와 주셔서 고마워요!"
+                </div>
+              </div>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-1.5 bg-[#fffdf9]/90 border-2 border-[#c8a97e] rounded-full px-3 py-1.5 text-xs font-bold text-[#6e5239]">
+              <span>🌿</span>
+              <span>서로의 전시장을 구경하고 방명록을 남겨요</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 방명록 카드 -->
+      <div class="ac-card p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">📒</span>
+            <h3 class="font-extrabold text-base sm:text-lg text-[#3b2f2f]">전시회 방명록</h3>
+          </div>
+          <span id="guestbook-count" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#fff3cd] text-[#7c5800] border border-[#f3d27a]">
+            0개
+          </span>
+        </div>
+
+        <!-- 방명록 작성 폼 -->
+        <form id="guestbook-form" class="bg-[#faf3e3] border-2 border-[#e6d5b8] rounded-2xl p-3.5 sm:p-4 mb-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="gb-visitor-select" class="block text-xs font-bold text-[#5c4738] mb-1">등록 작가에서 선택</label>
+              <select
+                id="gb-visitor-select"
+                class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#d8be94] text-xs sm:text-sm font-bold focus:outline-none focus:border-[#52b788]"
+              >
+                <option value="">직접 입력하기</option>
+              </select>
+            </div>
+            <div>
+              <label for="gb-author" class="block text-xs font-bold text-[#5c4738] mb-1">방문자 이름</label>
+              <input
+                id="gb-author"
+                type="text"
+                maxlength="20"
+                placeholder="예: 구경 온 친구 이름"
+                class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#d8be94] text-xs sm:text-sm focus:outline-none focus:border-[#52b788]"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#5c4738] mb-1">감상 스티커</label>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" data-mood="✨ 반짝반짝 감동" class="gb-mood-btn px-2.5 py-1.5 rounded-full text-xs font-bold border-2 bg-white border-[#dcc6a1]">✨ 감동</button>
+                <button type="button" data-mood="🎨 색감이 최고" class="gb-mood-btn px-2.5 py-1.5 rounded-full text-xs font-bold border-2 bg-white border-[#dcc6a1]">🎨 색감</button>
+                <button type="button" data-mood="💛 따뜻한 이야기" class="gb-mood-btn px-2.5 py-1.5 rounded-full text-xs font-bold border-2 bg-white border-[#dcc6a1]">💛 이야기</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="gb-message"
+              type="text"
+              maxlength="180"
+              placeholder="작품과 전시장을 구경한 느낌이나 응원의 메시지를 남겨보세요!"
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#d8be94] text-xs sm:text-sm focus:outline-none focus:border-[#52b788]"
+            />
+            <button
+              type="submit"
+              class="ac-btn px-5 py-2.5 text-xs sm:text-sm bg-[#52b788] text-white border-2 border-[#2d6a4f] shrink-0"
+            >
+              방명록 남기기 ✍️
+            </button>
+          </div>
+        </form>
+
+        <!-- 방명록 목록 -->
+        <div id="guestbook-list" class="space-y-2.5 max-h-[320px] overflow-y-auto custom-scroll pr-1">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 교사 평가 메모 카드 -->
+      <div class="ac-card p-4 sm:p-5 bg-[#fffdf7]">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">📝</span>
+            <h3 class="font-extrabold text-base sm:text-lg text-[#3b2f2f]">교사 평가 메모</h3>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#eef2ff] text-[#3730a3] border border-[#c7d2fe]">
+            자동 저장 · JSON 파일 포함
+          </span>
+        </div>
+        <p class="text-xs text-[#78614e] mb-2.5">
+          학생의 작품 표현력, 전시장 구성, 방명록 참여 등을 기록하세요. 입력 내용은 즉시 자동 저장되며 전체 데이터(.json) 파일에도 함께 저장됩니다.
+        </p>
+        <textarea
+          id="input-teacher-memo"
+          rows="3"
+          maxlength="600"
+          placeholder="예: 작품의 주제 표현과 액자·벽면 조화가 돋보이고, 친구들의 작품에도 따뜻한 방명록을 남겼습니다."
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-[#faf3e3] border-2 border-[#dcc6a1] text-xs sm:text-sm text-[#3b2f2f] focus:outline-none focus:bg-white focus:border-[#52b788]"
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- 우측 영역 (5컬럼): 동숲 캐릭터 커스터마이저 & 작품 촬영/액자 설치 스튜디오 -->
+    <section class="lg:col-span-5 flex flex-col gap-6">
+
+      <!-- 스튜디오 모드 전환 탭 -->
+      <div class="ac-card p-3 sm:p-4">
+        <div class="grid grid-cols-2 gap-2 bg-[#f3e7d3] p-1.5 rounded-2xl border border-[#e0cca9]">
+          <button id="tab-char-studio" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#52b788] text-white shadow-sm">
+            🦊 내 캐릭터 & 전시장 꾸미기
+          </button>
+          <button id="tab-art-studio" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition text-[#5c4738] hover:bg-white/60">
+            🖼️ 작품 촬영·액자 설치
+          </button>
+        </div>
+
+        <!-- 1. 캐릭터 & 전시장 커스터마이저 패널 -->
+        <div id="panel-char-studio" class="mt-4 space-y-4">
+          <!-- 캐릭터 미리보기 박스 -->
+          <div class="rounded-2xl bg-[#faf3e3] border-2 border-[#e6d5b8] p-3.5 flex flex-col sm:flex-row items-center gap-4">
+            <div id="char-preview-box" class="w-36 h-36 rounded-2xl overflow-hidden border-3 border-[#d8be94] shadow-inner shrink-0 bg-[#e9f5db]"></div>
+            <div class="flex-1 w-full space-y-2">
+              <div>
+                <label for="input-artist-name" class="block text-xs font-bold text-[#5c4738] mb-0.5">작가 이름</label>
+                <input id="input-artist-name" type="text" maxlength="16" class="w-full px-3 py-1.5 rounded-xl bg-white border-2 border-[#d8be94] text-xs sm:text-sm font-bold" />
+              </div>
+              <div>
+                <label for="input-room-title" class="block text-xs font-bold text-[#5c4738] mb-0.5">전시장 이름</label>
+                <input id="input-room-title" type="text" maxlength="26" class="w-full px-3 py-1.5 rounded-xl bg-white border-2 border-[#d8be94] text-xs sm:text-sm font-bold" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="select-room-floor" class="block text-xs font-bold text-[#5c4738] mb-0.5">배정 층</label>
+                  <select id="select-room-floor" class="w-full px-2.5 py-1.5 rounded-xl bg-white border-2 border-[#d8be94] text-xs font-bold">
+                    <option value="1층">1층</option>
+                    <option value="2층">2층</option>
+                    <option value="3층">3층</option>
+                    <option value="4층">4층</option>
+                    <option value="5층">5층</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="select-wall-theme" class="block text-xs font-bold text-[#5c4738] mb-0.5">벽지 무드</label>
+                  <select id="select-wall-theme" class="w-full px-2.5 py-1.5 rounded-xl bg-white border-2 border-[#d8be94] text-xs font-bold">
+                    <option value="cream">따뜻한 크림벽</option>
+                    <option value="mint">산뜻한 민트벽</option>
+                    <option value="peach">포근한 피치벽</option>
+                    <option value="sky">맑은 하늘벽</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="input-room-motto" class="block text-xs font-bold text-[#5c4738] mb-0.5">전시장 한마디</label>
+                <input id="input-room-motto" type="text" maxlength="50" class="w-full px-3 py-1.5 rounded-xl bg-white border-2 border-[#d8be94] text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 파츠 선택 옵션들 -->
+          <div class="space-y-3 max-h-[430px] overflow-y-auto custom-scroll pr-1">
+            <!-- 얼굴형 -->
+            <div data-part="faceShape">
+              <div class="text-xs font-extrabold text-[#5c4738] mb-1.5">얼굴형</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-val="round" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">동글이</button>
+                <button type="button" data-val="chubby" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">통통볼</button>
+                <button type="button" data-val="egg" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">달걀형</button>
+              </div>
+            </div>
+
+            <!-- 피부색 -->
+            <div data-part="skinColor">
+              <div class="text-xs font-extrabold text-[#5c4738] mb-1.5">피부색</div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" data-val="#ffe0bd" class="part-btn w-7 h-7 rounded-full border-2 border-black/20" style="background:#ffe0bd" title="피치 크림"></button>
+                <button type="button" data-val="#f5cba7" class="part-btn w-7 h-7 rounded-full border-2 border-black/20" style="background:#f5cba7" title="따뜻한 베이지"></button>
+                <button type="button" data-val="#e0ac69" class="part-btn w-7 h-7 rounded-full border-2 border-black/20" style="background:#e0ac69" title="건강한 허니"></button>
+                <button type="button" data-val="#fff0e5" class="part-btn w-7 h-7 rounded-full border-2 border-black/20" style="background:#fff0e5" title="뽀얀 밀크"></button>
+              </div>
+            </div>
+
+            <!-- 머리 스타일 -->
+            <div data-part="hairStyle">
+              <div class="text-xs font-extrabold text-[#5c4738] mb-1.5">머리 (헤어/귀)</div>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" data-val="sprout" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">새싹</button>
+                <button type="button" data-val="bob" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">단발</button>
+                <button type="button" data-val="pigtails" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">양갈래</button>
+                <button type="button" data-val="curly" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">뽀글</button>
+              </div>
+            </div>
+
+            <!-- 머리색 -->
+            <div data-part="hairColor">
+              <div class="text-xs font-extrabold text-[#5c4738] mb-1.5">머리색</div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" data-val="#6f4e37" class="part-btn w-7 h-7 rounded-full border-2 border-black/20" style="background:#6f4e37" title="초코 브라운"></button>
+                <button type="button" data-val="#f4a261" class="part-btn w-7 h-7 rounded-full border-2 border-black/20" style="background:#f4a261" title="허니 골드"></button>
+                <button type="button" data-val="#2b2d42" class="part-btn w-7 h-7 rounded-full border-2 border-black/20" style="background:#2b2d42" title="밤하늘 블랙"></button>
+                <button type="button" data-val="#e5989b" class="part-btn w-7 h-7 rounded-full border-2 border-black/20" style="background:#e5989b" title="딸기 핑크"></button>
+              </div>
+            </div>
+
+            <!-- 눈 -->
+            <div data-part="eyeStyle">
+              <div class="text-xs font-extrabold text-[#5c4738] mb-1.5">눈</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-val="dot" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">동숲 점눈</button>
+                <button type="button" data-val="sparkle" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">반짝눈</button>
+                <button type="button" data-val="happy" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">웃는눈</button>
+              </div>
+            </div>
+
+            <!-- 코 & 입 -->
+            <div class="grid grid-cols-2 gap-2">
+              <div data-part="noseStyle">
+                <div class="text-xs font-extrabold text-[#5c4738] mb-1.5">코</div>
+                <div class="grid grid-cols-3 gap-1">
+                  <button type="button" data-val="button" class="part-btn py-1 px-1.5 rounded-xl border-2 text-[11px] font-bold bg-[#f9f3e6] border-[#dcc6a1]">콩코</button>
+                  <button type="button" data-val="triangle" class="part-btn py-1 px-1.5 rounded-xl border-2 text-[11px] font-bold bg-[#f9f3e6] border-[#dcc6a1]">세모코</button>
+                  <button type="button" data-val="none" class="part-btn py-1 px-1.5 rounded-xl border-2 text-[11px] font-bold bg-[#f9f3e6] border-[#dcc6a1]">없음</button>
+                </div>
+              </div>
+              <div data-part="mouthStyle">
+                <div class="text-xs font-extrabold text-[#5c4738] mb-1.5">입</div>
+                <div class="grid grid-cols-3 gap-1">
+                  <button type="button" data-val="cat" class="part-btn py-1 px-1.5 rounded-xl border-2 text-[11px] font-bold bg-[#f9f3e6] border-[#dcc6a1]">냥이입</button>
+                  <button type="button" data-val="smile" class="part-btn py-1 px-1.5 rounded-xl border-2 text-[11px] font-bold bg-[#f9f3e6] border-[#dcc6a1]">미소</button>
+                  <button type="button" data-val="o" class="part-btn py-1 px-1.5 rounded-xl border-2 text-[11px] font-bold bg-[#f9f3e6] border-[#dcc6a1]">동그라미</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 옷 -->
+            <div data-part="outfitStyle">
+              <div class="text-xs font-extrabold text-[#5c4738] mb-1.5">옷</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-val="knit_mint" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">민트 니트</button>
+                <button type="button" data-val="cardigan_cream" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">크림 가디건</button>
+                <button type="button" data-val="overall_sky" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">하늘 멜빵</button>
+                <button type="button" data-val="hoodie_coral" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">코랄 후드</button>
+              </div>
+            </div>
+
+            <!-- 액세서리 -->
+            <div data-part="accessory">
+              <div class="text-xs font-extrabold text-[#5c4738] mb-1.5">액세서리</div>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" data-val="none" class="part-btn py-1.5 px-1.5 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">없음</button>
+                <button type="button" data-val="glasses" class="part-btn py-1.5 px-1.5 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">안경</button>
+                <button type="button" data-val="ribbon" class="part-btn py-1.5 px-1.5 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">리본</button>
+                <button type="button" data-val="beret" class="part-btn py-1.5 px-1.5 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">화가모자</button>
+              </div>
+            </div>
+
+            <!-- 배경 -->
+            <div data-part="bgTheme">
+              <div class="text-xs font-extrabold text-[#5c4738] mb-1.5">캐릭터 배경</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-val="meadow" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">🌿 초원 마을</button>
+                <button type="button" data-val="sunset" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">🌅 노을 언덕</button>
+                <button type="button" data-val="starry" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">🌙 별빛 밤</button>
+                <button type="button" data-val="sakura" class="part-btn py-1.5 px-2 rounded-xl border-2 text-xs font-bold bg-[#f9f3e6] border-[#dcc6a1]">🌸 벚꽃 정원</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-2 border-t border-[#efe2ca]">
+            <button id="btn-random-char" type="button" class="ac-btn flex-1 py-2.5 px-3 text-xs sm:text-sm bg-[#fef3c7] text-[#7c5800] border-2 border-[#e6be5a]">
+              🎲 랜덤 꾸미기
+            </button>
+            <button id="btn-save-char" type="button" class="ac-btn flex-1 py-2.5 px-3 text-xs sm:text-sm bg-[#52b788] text-white border-2 border-[#2d6a4f]">
+              💾 저장하기
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. 작품 촬영·업로드 & 액자 선택 벽면 설치 패널 -->
+        <div id="panel-art-studio" class="mt-4 space-y-4 hidden">
+          <div class="rounded-2xl bg-[#e9f5db] border-2 border-[#95d5b2] p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-[#2d6a4f]">설치 대상 전시장</div>
+              <div id="studio-target-room-name" class="text-sm font-extrabold text-[#3b2f2f]">전시장 없음</div>
+            </div>
+            <span class="text-xs bg-white px-2.5 py-1 rounded-full border border-[#d8be94] font-bold text-[#78614e]">
+              자동 저장됨
+            </span>
+          </div>
+
+          <!-- 설치할 벽면 위치 선택 -->
+          <div>
+            <label class="block text-xs font-extrabold text-[#5c4738] mb-1.5">1. 설치할 벽면 선택</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-slot="0" class="slot-choice-btn py-2 px-2 rounded-xl border-2 text-xs font-extrabold bg-white border-[#dcc6a1]">
+                왼쪽 벽
+              </button>
+              <button type="button" data-slot="1" class="slot-choice-btn py-2 px-2 rounded-xl border-2 text-xs font-extrabold bg-[#2d6a4f] text-white border-[#1b4332]">
+                중앙 메인 벽
+              </button>
+              <button type="button" data-slot="2" class="slot-choice-btn py-2 px-2 rounded-xl border-2 text-xs font-extrabold bg-white border-[#dcc6a1]">
+                오른쪽 벽
+              </button>
+            </div>
+          </div>
+
+          <!-- 그림 업로드 또는 카메라 촬영 -->
+          <div>
+            <label class="block text-xs font-extrabold text-[#5c4738] mb-1.5">2. 그림 사진 올리기 또는 카메라로 찍기</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label for="input-art-file" class="ac-btn cursor-pointer py-2.5 px-3 rounded-2xl bg-[#fff3cd] text-[#7c5800] border-2 border-[#e6be5a] text-xs font-extrabold text-center">
+                📁 파일 선택
+              </label>
+              <input id="input-art-file" type="file" accept="image/*" class="hidden" />
+
+              <button id="btn-toggle-camera" type="button" class="ac-btn py-2.5 px-3 rounded-2xl bg-[#dbeafe] text-[#1e40af] border-2 border-[#93c5fd] text-xs font-extrabold">
+                📷 카메라 촬영
+              </button>
+            </div>
+            <div class="mt-2">
+              <label for="input-mobile-camera" class="ac-btn cursor-pointer w-full inline-flex items-center justify-center py-2 px-3 rounded-2xl bg-[#f3e8ff] text-[#6b21a8] border-2 border-[#d8b4fe] text-xs font-extrabold">
+                📱 모바일/태블릿 카메라 앱으로 바로 찍기
+              </label>
+              <input id="input-mobile-camera" type="file" accept="image/*" capture="environment" class="hidden" />
+            </div>
+
+            <!-- 실시간 웹캠 영역 -->
+            <div id="camera-box" class="hidden mt-3 rounded-2xl bg-[#2b2118] p-3 space-y-2.5">
+              <video id="camera-video" autoplay playsinline class="w-full rounded-xl bg-black aspect-square object-cover"></video>
+              <canvas id="camera-canvas" class="hidden"></canvas>
+              <div class="flex items-center gap-2">
+                <button id="btn-capture-photo" type="button" class="ac-btn flex-1 py-2 text-xs bg-[#52b788] text-white border-2 border-[#2d6a4f]">
+                  📸 이 모습으로 찍기
+                </button>
+                <button id="btn-stop-camera" type="button" class="ac-btn py-2 px-3 text-xs bg-[#f1e7d5] text-[#4b382a] border-2 border-[#cbb28b]">
+                  닫기
+                </button>
+              </div>
+            </div>
+
+            <!-- 선택된 그림 미리보기 -->
+            <div class="mt-3 rounded-2xl bg-[#faf3e3] border-2 border-[#e6d5b8] p-3 flex items-center gap-3">
+              <div class="w-20 h-20 rounded-xl bg-white border-2 border-[#dcc6a1] overflow-hidden flex items-center justify-center shrink-0">
+                <img id="art-draft-preview" src="" alt="선택된 작품 미리보기" class="w-full h-full object-cover hidden" />
+                <span id="art-draft-placeholder" class="text-[11px] text-[#9c846e] font-bold text-center px-1">그림 없음</span>
+              </div>
+              <div class="text-xs text-[#6d5949] flex-1">
+                <div class="font-extrabold text-[#3b2f2f]">작품 미리보기</div>
+                <p id="art-image-status" class="mt-0.5 text-[11px]">그림 파일을 선택하거나 카메라로 촬영해주세요.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 액자 선택 -->
+          <div>
+            <label class="block text-xs font-extrabold text-[#5c4738] mb-1.5">3. 그림에 어울리는 액자 선택</label>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+              <button type="button" data-frame="wood" class="frame-choice-btn p-2 rounded-xl border-2 bg-white border-[#dcc6a1] flex flex-col items-center gap-1">
+                <span class="w-6 h-6 rounded bg-gradient-to-br from-[#b07d4f] to-[#7f5539] border border-[#582f0e]"></span>
+                <span class="text-[10px] font-extrabold">원목 액자</span>
+              </button>
+              <button type="button" data-frame="gold" class="frame-choice-btn p-2 rounded-xl border-2 bg-white border-[#dcc6a1] flex flex-col items-center gap-1">
+                <span class="w-6 h-6 rounded bg-gradient-to-br from-[#ffd166] to-[#b67617] border border-[#9c6615]"></span>
+                <span class="text-[10px] font-extrabold">골드 클래식</span>
+              </button>
+              <button type="button" data-frame="white" class="frame-choice-btn p-2 rounded-xl border-2 bg-white border-[#dcc6a1] flex flex-col items-center gap-1">
+                <span class="w-6 h-6 rounded bg-white border-2 border-slate-400"></span>
+                <span class="text-[10px] font-extrabold">화이트 모던</span>
+              </button>
+              <button type="button" data-frame="pastel" class="frame-choice-btn p-2 rounded-xl border-2 bg-white border-[#dcc6a1] flex flex-col items-center gap-1">
+                <span class="w-6 h-6 rounded bg-gradient-to-br from-[#ffc8dd] via-[#bde0fe] to-[#caffbf] border border-[#9d8189]"></span>
+                <span class="text-[10px] font-extrabold">파스텔 동숲</span>
+              </button>
+              <button type="button" data-frame="black" class="frame-choice-btn p-2 rounded-xl border-2 bg-white border-[#dcc6a1] flex flex-col items-center gap-1 col-span-2 sm:col-span-1">
+                <span class="w-6 h-6 rounded bg-gradient-to-br from-[#3f3d56] to-[#1e1d2b] border border-[#14131d]"></span>
+                <span class="text-[10px] font-extrabold">블랙 갤러리</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 액자 밑에 들어갈 작품 제목 & 작품 설명 -->
+          <div class="space-y-2.5">
+            <div>
+              <label for="input-art-title" class="block text-xs font-extrabold text-[#5c4738] mb-1">4. 작품 제목 (액자 밑 표시)</label>
+              <input
+                id="input-art-title"
+                type="text"
+                maxlength="32"
+                placeholder="예: 우리 마을의 무지개 언덕"
+                class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-[#d8be94] text-xs sm:text-sm font-bold focus:outline-none focus:border-[#52b788]"
+              />
+            </div>
+            <div>
+              <label for="input-art-desc" class="block text-xs font-extrabold text-[#5c4738] mb-1">5. 작품 설명 (액자 밑 표시)</label>
+              <textarea
+                id="input-art-desc"
+                rows="2"
+                maxlength="120"
+                placeholder="예: 크레파스로 겹겹이 칠하며 봄바람이 부는 날을 담았어요."
+                class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-[#d8be94] text-xs sm:text-sm focus:outline-none focus:border-[#52b788]"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button id="btn-mount-art" type="button" class="ac-btn flex-1 py-2.5 px-4 text-xs sm:text-sm bg-[#52b788] text-white border-2 border-[#2d6a4f]">
+              🖼️ 벽면에 설치하기
+            </button>
+            <button id="btn-clear-slot" type="button" class="ac-btn py-2.5 px-3.5 text-xs bg-[#fee2e2] text-[#991b1b] border-2 border-[#fca5a5]">
+              작품 내리기
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 건물 호실 바로가기 목록 -->
+      <div class="ac-card p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-sm font-extrabold text-[#3b2f2f] flex items-center gap-1.5">
+            <span>🏢</span>
+            <span>등록된 작가 전시장 목록</span>
+          </h3>
+          <span class="text-[11px] text-[#7c6450] font-bold">눌러서 구경하기</span>
+        </div>
+        <div id="building-directory-list" class="space-y-2 max-h-[240px] overflow-y-auto custom-scroll pr-1">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 작품 크게 보기 모달 -->
+  <div id="art-detail-modal" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="ac-card max-w-lg w-full p-5 sm:p-6 space-y-4 relative">
+      <button id="btn-close-art-modal" type="button" class="ac-btn absolute top-4 right-4 w-9 h-9 bg-[#f5ebd6] text-[#4b382a] border-2 border-[#d5bc94] flex items-center justify-center text-sm">
+        ✕
+      </button>
+      <div class="text-xs font-extrabold text-[#2d6a4f]" id="modal-art-slot-label">중앙 메인 벽</div>
+      <div id="modal-art-frame-wrap" class="max-w-[280px] mx-auto">
+        <div class="bg-[#fffdf9] p-2 rounded">
+          <img id="modal-art-img" src="" alt="" class="w-full aspect-square object-cover rounded" />
+        </div>
+      </div>
+      <div class="bg-[#faf3e3] border-2 border-[#e6d5b8] rounded-2xl p-3.5 text-center">
+        <h4 id="modal-art-title" class="text-lg font-extrabold text-[#3b2f2f]"></h4>
+        <p id="modal-art-desc" class="text-xs sm:text-sm text-[#6d5949] mt-1 whitespace-pre-line"></p>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <button id="btn-move-slot-modal" type="button" class="ac-btn py-2 px-3.5 text-xs bg-[#fef3c7] text-[#7c5800] border-2 border-[#e6be5a]">
+          ↔️ 다른 벽면으로 옮기기
+        </button>
+        <button id="btn-edit-from-modal" type="button" class="ac-btn py-2 px-4 text-xs bg-[#52b788] text-white border-2 border-[#2d6a4f]">
+          ✏️ 작품 수정하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 새 작가 전시장 추가 모달 -->
+  <div id="new-room-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="ac-card max-w-md w-full p-5 sm:p-6 space-y-4 relative">
+      <button id="btn-close-new-room" type="button" class="ac-btn absolute top-4 right-4 w-9 h-9 bg-[#f5ebd6] text-[#4b382a] border-2 border-[#d5bc94] flex items-center justify-center text-sm">
+        ✕
+      </button>
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#d8f3dc] text-[#1b4332]">NEW EXHIBITION</span>
+        <h3 class="text-xl font-extrabold text-[#3b2f2f] mt-1">새 작가 전시장 등록</h3>
+        <p class="text-xs text-[#78614e] mt-0.5">우리 반 아트 빌딩에 나만의 전시관을 열고 캐릭터와 작품을 등록해보세요.</p>
+      </div>
+
+      <form id="new-room-form" class="space-y-3">
+        <div>
+          <label for="new-room-artist" class="block text-xs font-extrabold text-[#5c4738] mb-1">작가 이름</label>
+          <input id="new-room-artist" type="text" required maxlength="16" placeholder="예: 김하늘" class="w-full px-3.5 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-sm font-bold" />
+        </div>
+        <div>
+          <label for="new-room-title" class="block text-xs font-extrabold text-[#5c4738] mb-1">전시장 이름</label>
+          <input id="new-room-title" type="text" required maxlength="26" placeholder="예: 하늘빛 구름 갤러리" class="w-full px-3.5 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-sm font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="new-room-floor" class="block text-xs font-extrabold text-[#5c4738] mb-1">층 선택</label>
+            <select id="new-room-floor" class="w-full px-3 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-sm font-bold">
+              <option value="1층">1층</option>
+              <option value="2층">2층</option>
+              <option value="3층">3층</option>
+              <option value="4층">4층</option>
+              <option value="5층">5층</option>
+            </select>
+          </div>
+          <div>
+            <label for="new-room-wall" class="block text-xs font-extrabold text-[#5c4738] mb-1">벽지 무드</label>
+            <select id="new-room-wall" class="w-full px-3 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-sm font-bold">
+              <option value="cream">따뜻한 크림벽</option>
+              <option value="mint">산뜻한 민트벽</option>
+              <option value="peach">포근한 피치벽</option>
+              <option value="sky">맑은 하늘벽</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="new-room-motto" class="block text-xs font-extrabold text-[#5c4738] mb-1">전시장 소개 한마디</label>
+          <input id="new-room-motto" type="text" maxlength="50" placeholder="예: 마음속 풍경을 그림으로 담았어요!" class="w-full px-3.5 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-xs sm:text-sm" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-new-room" class="ac-btn px-4 py-2 text-xs sm:text-sm bg-[#f1e7d5] text-[#5c4738] border-2 border-[#cbb28b]">
+            취소
+          </button>
+          <button type="submit" class="ac-btn px-5 py-2 text-xs sm:text-sm bg-[#52b788] text-white border-2 border-[#2d6a4f]">
+            전시장 열기 🎉
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const STORAGE_KEY = 'ac_art_building_studio_v2';
+
+    const FRAME_META = {
+      wood: { label: '원목 액자', cssClass: 'frame-wood' },
+      gold: { label: '골드 클래식', cssClass: 'frame-gold' },
+      white: { label: '화이트 모던', cssClass: 'frame-white' },
+      pastel: { label: '파스텔 동숲풍', cssClass: 'frame-pastel' },
+      black: { label: '블랙 갤러리', cssClass: 'frame-black' }
+    };
+
+    const WALL_THEMES = {
+      cream: {
+        wallBg: 'linear-gradient(180deg, #f7ecd6 0%, #efe0c2 68%, #d4a373 68%, #bc8a5f 100%)',
+        border: '#c9ad82'
+      },
+      mint: {
+        wallBg: 'linear-gradient(180deg, #e6f7ef 0%, #ccefe0 68%, #d4a373 68%, #bc8a5f 100%)',
+        border: '#8ec5ab'
+      },
+      peach: {
+        wallBg: 'linear-gradient(180deg, #fff0e6 0%, #ffe0cc 68%, #d4a373 68%, #bc8a5f 100%)',
+        border: '#e5b393'
+      },
+      sky: {
+        wallBg: 'linear-gradient(180deg, #e8f4fd 0%, #cde7fb 68%, #d4a373 68%, #bc8a5f 100%)',
+        border: '#99c4e6'
+      }
+    };
+
+    const SLOT_LABELS = ['왼쪽 벽', '중앙 메인 벽', '오른쪽 벽'];
+    const FLOOR_ORDER = ['1층', '2층', '3층', '4층', '5층'];
+
+    function createEmptyCanvasPlaceholderDataUrl() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#f5ebd6"/>
+          <rect x="32" y="32" width="336" height="336" rx="20" fill="none" stroke="#cbb28b" stroke-width="4" stroke-dasharray="10 8"/>
+          <text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="20" fill="#8c6d4f">NO IMAGE</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function createDefaultCharacter() {
+      return {
+        faceShape: 'chubby',
+        skinColor: '#ffe0bd',
+        hairStyle: 'sprout',
+        hairColor: '#6f4e37',
+        eyeStyle: 'dot',
+        noseStyle: 'button',
+        mouthStyle: 'cat',
+        outfitStyle: 'knit_mint',
+        accessory: 'none',
+        bgTheme: 'meadow'
+      };
+    }
+
+    // 처음 실행 시 샘플 작가·작품·방명록이 없는 빈 상태
+    function createInitialState() {
+      return {
+        currentRoomId: null,
+        overviewOpen: true,
+        activeStudioTab: 'char',
+        selectedSlotIndex: 1,
+        selectedFrameStyle: 'wood',
+        draftArtworkUrl: '',
+        rooms: []
+      };
+    }
+
+    let state = loadState();
+    let cameraStream = null;
+    let modalSlotIndex = null;
+    let selectedMood = '✨ 반짝반짝 감동';
+
+    function normalizeRoom(r, index = 0) {
+      return {
+        id: r.id || `room-${Date.now()}-${index}`,
+        floor: FLOOR_ORDER.includes(r.floor) ? r.floor : '1층',
+        roomNumber: r.roomNumber || `${101 + index * 10}호`,
+        artistName: r.artistName || '작가',
+        roomTitle: r.roomTitle || '나의 전시장',
+        wallTheme: WALL_THEMES[r.wallTheme] ? r.wallTheme : 'cream',
+        motto: r.motto || '',
+        teacherMemo: typeof r.teacherMemo === 'string' ? r.teacherMemo : '',
+        character: { ...createDefaultCharacter(), ...(r.character || {}) },
+        slots: Array.isArray(r.slots)
+          ? [r.slots[0] || null, r.slots[1] || null, r.slots[2] || null]
+          : [null, null, null],
+        guestbook: Array.isArray(r.guestbook) ? r.guestbook : []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.rooms)) {
+          return createInitialState();
+        }
+        const rooms = parsed.rooms.map((r, idx) => normalizeRoom(r, idx));
+        const validCurrentId = rooms.some((r) => r.id === parsed.currentRoomId)
+          ? parsed.currentRoomId
+          : (rooms[0] ? rooms[0].id : null);
+
+        return {
+          ...createInitialState(),
+          ...parsed,
+          rooms,
+          currentRoomId: validCurrentId,
+          overviewOpen: rooms.length === 0 ? true : Boolean(parsed.overviewOpen)
+        };
+      } catch (err) {
+        console.error('상태 불러오기 오류:', err);
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('상태 저장 오류:', err);
+        showToast('브라우저 저장 공간이 부족해요. 더 작은 이미지나 JSON 파일 백업을 활용해주세요!', 'warn');
+      }
+    }
+
+    function getCurrentRoom() {
+      if (!state.rooms.length) return null;
+      return state.rooms.find((r) => r.id === state.currentRoomId) || state.rooms[0];
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const palette =
+        type === 'warn'
+          ? 'bg-[#fff3cd] text-[#664d03] border-[#ffca2c]'
+          : type === 'error'
+          ? 'bg-[#fee2e2] text-[#991b1b] border-[#f87171]'
+          : 'bg-[#d8f3dc] text-[#1b4332] border-[#52b788]';
+
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 shadow-lg text-xs sm:text-sm font-bold transition-all ${palette}`;
+      el.textContent = message;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderAnimalCrossingSVG(char) {
+      const c = { ...createDefaultCharacter(), ...(char || {}) };
+
+      const bgMap = {
+        meadow: `<rect width="200" height="200" fill="#dff3e4"/><circle cx="162" cy="38" r="18" fill="#ffe066" opacity="0.9"/><path d="M0 145 Q50 125 100 145 T200 140 L200 200 L0 200 Z" fill="#95d5b2"/><path d="M0 162 Q60 148 120 164 T200 158 L200 200 L0 200 Z" fill="#74c69d"/>`,
+        sunset: `<defs><linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd6a5"/><stop offset="65%" stop-color="#ffadad"/><stop offset="100%" stop-color="#ffc6ff"/></linearGradient></defs><rect width="200" height="200" fill="url(#sunGrad)"/><circle cx="150" cy="65" r="24" fill="#fff3b0" opacity="0.85"/><path d="M0 152 Q55 135 110 154 T200 148 L200 200 L0 200 Z" fill="#e5989b"/>`,
+        starry: `<rect width="200" height="200" fill="#1d2d44"/><circle cx="36" cy="38" r="2.2" fill="#fff3b0"/><circle cx="88" cy="26" r="1.8" fill="#ffffff"/><circle cx="156" cy="44" r="2.5" fill="#fff3b0"/><circle cx="172" cy="92" r="1.6" fill="#ffffff"/><circle cx="28" cy="96" r="1.8" fill="#fff3b0"/><path d="M0 155 Q50 140 100 155 T200 150 L200 200 L0 200 Z" fill="#2b4162"/>`,
+        sakura: `<rect width="200" height="200" fill="#fde2e4"/><circle cx="42" cy="40" r="5" fill="#ffb3c6" opacity="0.8"/><circle cx="155" cy="34" r="6" fill="#ff8fab" opacity="0.7"/><circle cx="168" cy="84" r="4" fill="#ffc2d1" opacity="0.85"/><path d="M0 150 Q55 132 110 150 T200 145 L200 200 L0 200 Z" fill="#f8edeb"/><path d="M0 164 Q65 152 130 166 T200 160 L200 200 L0 200 Z" fill="#fcd5ce"/>`
+      };
+
+      const earBack = `
+        <ellipse cx="52" cy="72" rx="18" ry="24" transform="rotate(-18 52 72)" fill="${c.skinColor}" stroke="#4a3525" stroke-width="3.2"/>
+        <ellipse cx="148" cy="72" rx="18" ry="24" transform="rotate(18 148 72)" fill="${c.skinColor}" stroke="#4a3525" stroke-width="3.2"/>
+        <ellipse cx="53" cy="73" rx="9" ry="14" transform="rotate(-18 53 73)" fill="#f4a261" opacity="0.45"/>
+        <ellipse cx="147" cy="73" rx="9" ry="14" transform="rotate(18 147 73)" fill="#f4a261" opacity="0.45"/>
+      `;
+
+      let hairBack = '';
+      let hairFront = '';
+      if (c.hairStyle === 'sprout') {
+        hairFront = `
+          <path d="M100 44 Q98 22 82 18 Q96 14 103 28 Q112 14 124 22 Q108 26 104 44 Z" fill="#52b788" stroke="#2d6a4f" stroke-width="2.5"/>
+          <path d="M62 66 Q100 46 138 66 Q124 54 100 54 Q76 54 62 66 Z" fill="${c.hairColor}"/>
+        `;
+      } else if (c.hairStyle === 'bob') {
+        hairBack = `<path d="M52 78 Q52 38 100 38 Q148 38 148 78 L152 114 Q128 118 100 118 Q72 118 48 114 Z" fill="${c.hairColor}" stroke="#4a3525" stroke-width="3"/>`;
+        hairFront = `<path d="M58 72 Q82 54 100 68 Q118 54 142 72 Q122 62 100 64 Q78 62 58 72 Z" fill="${c.hairColor}"/>`;
+      } else if (c.hairStyle === 'pigtails') {
+        hairBack = `
+          <ellipse cx="44" cy="84" rx="15" ry="24" fill="${c.hairColor}" stroke="#4a3525" stroke-width="3"/>
+          <ellipse cx="156" cy="84" rx="15" ry="24" fill="${c.hairColor}" stroke="#4a3525" stroke-width="3"/>
+        `;
+        hairFront = `<path d="M60 66 Q100 44 140 66 Q100 56 60 66 Z" fill="${c.hairColor}"/>`;
+      } else if (c.hairStyle === 'curly') {
+        hairFront = `
+          <circle cx="66" cy="54" r="13" fill="${c.hairColor}"/>
+          <circle cx="88" cy="45" r="15" fill="${c.hairColor}"/>
+          <circle cx="114" cy="45" r="15" fill="${c.hairColor}"/>
+          <circle cx="135" cy="55" r="13" fill="${c.hairColor}"/>
+        `;
+      }
+
+      let faceShapeSvg = '';
+      if (c.faceShape === 'round') {
+        faceShapeSvg = `<ellipse cx="100" cy="92" rx="44" ry="40" fill="${c.skinColor}" stroke="#4a3525" stroke-width="3.2"/>`;
+      } else if (c.faceShape === 'egg') {
+        faceShapeSvg = `<path d="M100 48 C134 48 144 78 140 104 C136 124 118 134 100 134 C82 134 64 124 60 104 C56 78 66 48 100 48 Z" fill="${c.skinColor}" stroke="#4a3525" stroke-width="3.2"/>`;
+      } else {
+        faceShapeSvg = `<path d="M100 50 C134 50 148 74 146 98 C144 120 124 133 100 133 C76 133 56 120 54 98 C52 74 66 50 100 50 Z" fill="${c.skinColor}" stroke="#4a3525" stroke-width="3.2"/>`;
+      }
+
+      const cheeksSvg = `
+        <ellipse cx="72" cy="100" rx="8.5" ry="5" fill="#ff8fab" opacity="0.55"/>
+        <ellipse cx="128" cy="100" rx="8.5" ry="5" fill="#ff8fab" opacity="0.55"/>
+      `;
+
+      let eyesSvg = '';
+      if (c.eyeStyle === 'sparkle') {
+        eyesSvg = `
+          <ellipse cx="80" cy="88" rx="6.5" ry="8.5" fill="#2b2118"/>
+          <circle cx="78" cy="85" r="2.6" fill="#ffffff"/>
+          <circle cx="82" cy="91" r="1.4" fill="#ffffff"/>
+          <ellipse cx="120" cy="88" rx="6.5" ry="8.5" fill="#2b2118"/>
+          <circle cx="118" cy="85" r="2.6" fill="#ffffff"/>
+          <circle cx="122" cy="91" r="1.4" fill="#ffffff"/>
+        `;
+      } else if (c.eyeStyle === 'happy') {
+        eyesSvg = `
+          <path d="M73 90 Q80 80 87 90" fill="none" stroke="#2b2118" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M113 90 Q120 80 127 90" fill="none" stroke="#2b2118" stroke-width="3.5" stroke-linecap="round"/>
+        `;
+      } else {
+        eyesSvg = `
+          <circle cx="80" cy="89" r="5.5" fill="#2b2118"/>
+          <circle cx="78.5" cy="87" r="1.8" fill="#ffffff"/>
+          <circle cx="120" cy="89" r="5.5" fill="#2b2118"/>
+          <circle cx="118.5" cy="87" r="1.8" fill="#ffffff"/>
+        `;
+      }
+
+      let noseSvg = '';
+      if (c.noseStyle === 'button') {
+        noseSvg = `<ellipse cx="100" cy="95" rx="4.5" ry="3.2" fill="#c98a63"/>`;
+      } else if (c.noseStyle === 'triangle') {
+        noseSvg = `<polygon points="96,93 104,93 100,98" fill="#c98a63"/>`;
+      }
+
+      let mouthSvg = '';
+      if (c.mouthStyle === 'smile') {
+        mouthSvg = `<path d="M90 105 Q100 115 110 105" fill="none" stroke="#4a3525" stroke-width="3" stroke-linecap="round"/>`;
+      } else if (c.mouthStyle === 'o') {
+        mouthSvg = `<circle cx="100" cy="107" r="5" fill="#e56b6f" stroke="#4a3525" stroke-width="2.4"/>`;
+      } else {
+        mouthSvg = `
+          <path d="M91 105 Q95.5 111 100 105 Q104.5 111 109 105" fill="none" stroke="#4a3525" stroke-width="2.8" stroke-linecap="round"/>
+        `;
+      }
+
+      let accSvg = '';
+      if (c.accessory === 'glasses') {
+        accSvg = `
+          <rect x="67" y="81" width="26" height="16" rx="5" fill="rgba(255,255,255,0.22)" stroke="#3b2f2f" stroke-width="2.6"/>
+          <rect x="107" y="81" width="26" height="16" rx="5" fill="rgba(255,255,255,0.22)" stroke="#3b2f2f" stroke-width="2.6"/>
+          <line x1="93" y1="88" x2="107" y2="88" stroke="#3b2f2f" stroke-width="2.6"/>
+        `;
+      } else if (c.accessory === 'ribbon') {
+        accSvg = `
+          <polygon points="126,52 114,44 116,58" fill="#ff758f" stroke="#4a3525" stroke-width="2"/>
+          <polygon points="126,52 138,44 136,58" fill="#ff758f" stroke="#4a3525" stroke-width="2"/>
+          <circle cx="126" cy="52" r="4" fill="#ffb3c1" stroke="#4a3525" stroke-width="2"/>
+        `;
+      } else if (c.accessory === 'beret') {
+        accSvg = `
+          <ellipse cx="102" cy="46" rx="38" ry="14" transform="rotate(-8 102 46)" fill="#e76f51" stroke="#4a3525" stroke-width="2.8"/>
+          <line x1="102" y1="33" x2="105" y2="27" stroke="#4a3525" stroke-width="2.8" stroke-linecap="round"/>
+        `;
+      }
+
+      let outfitSvg = '';
+      if (c.outfitStyle === 'cardigan_cream') {
+        outfitSvg = `
+          <path d="M58 178 L64 138 Q100 130 136 138 L142 178 Z" fill="#fff8eb" stroke="#4a3525" stroke-width="3"/>
+          <path d="M100 136 L100 178" stroke="#c9ad82" stroke-width="2.5"/>
+          <circle cx="105" cy="152" r="2.5" fill="#8c5d32"/>
+          <circle cx="105" cy="164" r="2.5" fill="#8c5d32"/>
+        `;
+      } else if (c.outfitStyle === 'overall_sky') {
+        outfitSvg = `
+          <path d="M60 178 L66 138 Q100 130 134 138 L140 178 Z" fill="#90e0ef" stroke="#4a3525" stroke-width="3"/>
+          <rect x="76" y="138" width="10" height="40" fill="#48cae4" stroke="#4a3525" stroke-width="2.2"/>
+          <rect x="114" y="138" width="10" height="40" fill="#48cae4" stroke="#4a3525" stroke-width="2.2"/>
+        `;
+      } else if (c.outfitStyle === 'hoodie_coral') {
+        outfitSvg = `
+          <path d="M56 178 L63 136 Q100 128 137 136 L144 178 Z" fill="#ff8fa3" stroke="#4a3525" stroke-width="3"/>
+          <path d="M78 136 Q100 150 122 136" fill="none" stroke="#4a3525" stroke-width="2.6"/>
+        `;
+      } else {
+        outfitSvg = `
+          <path d="M58 178 L64 138 Q100 130 136 138 L142 178 Z" fill="#74c69d" stroke="#2d6a4f" stroke-width="3"/>
+          <path d="M82 138 Q100 148 118 138" fill="none" stroke="#2d6a4f" stroke-width="2.6" stroke-linecap="round"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 200 200" class="w-full h-full block select-none" xmlns="http://www.w3.org/2000/svg">
+          ${bgMap[c.bgTheme] || bgMap.meadow}
+          ${hairBack}
+          ${earBack}
+          ${outfitSvg}
+          ${faceShapeSvg}
+          ${cheeksSvg}
+          ${eyesSvg}
+          ${noseSvg}
+          ${mouthSvg}
+          ${hairFront}
+          ${accSvg}
+        </svg>
+      `.trim();
+    }
+
+    function renderAll() {
+      renderBuildingNav();
+      renderBuildingOverview();
+      renderCurrentRoom();
+      renderGuestbook();
+      renderTeacherMemo();
+      renderCharCustomizer();
+      renderArtStudio();
+      renderBuildingDirectory();
+
+      const overviewSection = document.getElementById('building-overview-section');
+      const mainWorkspace = document.getElementById('main-workspace');
+      const showOverview = Boolean(state.overviewOpen) || state.rooms.length === 0;
+
+      overviewSection.classList.toggle('hidden', !showOverview);
+      mainWorkspace.classList.toggle('hidden', showOverview);
+    }
+
+    function renderBuildingOverview() {
+      const floorsContainer = document.getElementById('building-overview-floors');
+      floorsContainer.innerHTML = '';
+
+      if (state.rooms.length === 0) {
+        floorsContainer.innerHTML = `
+          <div class="text-center py-12 px-4 rounded-3xl bg-[#faf3e3] border-2 border-dashed border-[#dcc6a1] space-y-3">
+            <div class="text-4xl">🏛️</div>
+            <h3 class="text-lg font-extrabold text-[#3b2f2f]">등록된 작가와 작품이 아직 없어요</h3>
+            <p class="text-xs sm:text-sm text-[#78614e] max-w-md mx-auto">
+              샘플 데이터 없이 빈 상태에서 시작합니다. <strong>➕ 새 작가 등록</strong>을 눌러 나만의 전시관을 만들고 그림을 걸어보세요!
+            </p>
+            <button type="button" id="btn-empty-create-room" class="ac-btn px-5 py-2.5 text-sm bg-[#ffd166] text-[#4a3200] border-2 border-[#d49b1a]">
+              ➕ 새 작가 등록
+            </button>
+          </div>
+        `;
+        const emptyBtn = document.getElementById('btn-empty-create-room');
+        if (emptyBtn) {
+          emptyBtn.addEventListener('click', () => {
+            document.getElementById('new-room-modal').classList.remove('hidden');
+            document.getElementById('new-room-modal').classList.add('flex');
+          });
+        }
+        return;
+      }
+
+      const grouped = new Map();
+      FLOOR_ORDER.forEach((f) => grouped.set(f, []));
+      state.rooms.forEach((room) => {
+        const key = FLOOR_ORDER.includes(room.floor) ? room.floor : '1층';
+        grouped.get(key).push(room);
+      });
+
+      grouped.forEach((roomsInFloor, floorLabel) => {
+        if (roomsInFloor.length === 0) return;
+
+        const floorBlock = document.createElement('div');
+        floorBlock.className = 'rounded-3xl bg-[#faf3e3] border-2 border-[#e6d5b8] p-4 sm:p-5';
+
+        const floorHeader = document.createElement('div');
+        floorHeader.className = 'flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-[#eadbc0]';
+        floorHeader.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-[#2d6a4f] text-white">${floorLabel}</span>
+            <span class="text-xs sm:text-sm font-bold text-[#6d5949]">총 ${roomsInFloor.length}개 전시장</span>
+          </div>
+        `;
+        floorBlock.appendChild(floorHeader);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+
+        roomsInFloor.forEach((room) => {
+          const artCount = room.slots.filter(Boolean).length;
+          const gbCount = room.guestbook.length;
+          const isSelected = room.id === state.currentRoomId;
+
+          const card = document.createElement('div');
+          card.className = `rounded-2xl bg-[#fffdf9] border-3 p-4 flex flex-col justify-between gap-3 transition cursor-pointer hover:-translate-y-1 ${
+            isSelected ? 'border-[#52b788] ring-2 ring-[#74c69d]' : 'border-[#dec7a4]'
+          }`;
+          card.innerHTML = `
+            <div class="flex items-start gap-3">
+              <div class="w-16 h-16 rounded-2xl overflow-hidden border-2 border-[#d8be94] shrink-0 bg-[#f3e7d3]">
+                ${renderAnimalCrossingSVG(room.character)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#fef3c7] text-[#92400e]">
+                    ${room.floor} · ${room.roomNumber}
+                  </span>
+                  <span class="text-xs font-extrabold text-[#2d6a4f] truncate">작가: ${escapeHtml(room.artistName)}</span>
+                </div>
+                <h4 class="text-base font-extrabold text-[#3b2f2f] mt-1 truncate">${escapeHtml(room.roomTitle)}</h4>
+                <p class="text-xs text-[#78614e] line-clamp-2 mt-0.5">${escapeHtml(room.motto || '작가님의 전시 공간입니다.')}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[#efe2ca] text-xs">
+              <div class="flex items-center gap-1.5 font-bold text-[#5c4738]">
+                <span class="px-2 py-0.5 rounded-full bg-[#e9f5db] text-[#2d6a4f]">🖼️ 작품 ${artCount}/3</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#fff3cd] text-[#7c5800]">📒 방명록 ${gbCount}</span>
+              </div>
+              <span class="font-extrabold text-[#2d6a4f]">구경가기 →</span>
+            </div>
+          `;
+
+          card.addEventListener('click', () => {
+            state.currentRoomId = room.id;
+            state.overviewOpen = false;
+            state.selectedSlotIndex = 1;
+            state.draftArtworkUrl = '';
+            document.getElementById('input-art-title').dataset.boundSlot = '';
+            saveState();
+            renderAll();
+            showToast(`${room.floor} ${room.roomNumber} · ${room.artistName} 작가의 전시장에 입장했어요!`);
+          });
+
+          grid.appendChild(card);
+        });
+
+        floorBlock.appendChild(grid);
+        floorsContainer.appendChild(floorBlock);
+      });
+    }
+
+    function renderBuildingNav() {
+      const nav = document.getElementById('building-nav');
+      nav.innerHTML = '';
+
+      const overviewBtn = document.createElement('button');
+      overviewBtn.type = 'button';
+      overviewBtn.className = `ac-btn shrink-0 px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5 border-2 ${
+        state.overviewOpen || state.rooms.length === 0
+          ? 'bg-[#2d6a4f] text-white border-[#1b4332]'
+          : 'bg-[#e9f5db] text-[#1b4332] border-[#74c69d]'
+      }`;
+      overviewBtn.textContent = `🏢 건물 전체 보기 (${state.rooms.length}개 전시장)`;
+      overviewBtn.addEventListener('click', () => {
+        state.overviewOpen = true;
+        saveState();
+        renderAll();
+      });
+      nav.appendChild(overviewBtn);
+
+      state.rooms.forEach((room) => {
+        const isActive = !state.overviewOpen && room.id === state.currentRoomId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `ac-btn shrink-0 px-3.5 py-2 text-xs sm:text-sm flex items-center gap-2 border-2 ${
+          isActive
+            ? 'bg-[#2d6a4f] text-white border-[#1b4332]'
+            : 'bg-[#fffdf9] text-[#4b382a] border-[#d8be94]'
+        }`;
+        btn.innerHTML = `
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+            isActive ? 'bg-[#74c69d] text-[#1b4332]' : 'bg-[#f3e7d3] text-[#78614e]'
+          }">${room.floor}·${room.roomNumber}</span>
+          <span>${escapeHtml(room.artistName)}</span>
+          <span class="hidden sm:inline opacity-80">(${escapeHtml(room.roomTitle)})</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.currentRoomId = room.id;
+          state.overviewOpen = false;
+          stopCamera();
+          saveState();
+          renderAll();
+          showToast(`${room.floor} ${room.roomNumber} ${room.artistName} 작가의 전시장에 입장했어요!`);
+        });
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderCurrentRoom() {
+      const room = getCurrentRoom();
+      if (!room) return;
+
+      const wallEl = document.getElementById('room-gallery-wall');
+      const theme = WALL_THEMES[room.wallTheme] || WALL_THEMES.cream;
+      wallEl.style.background = theme.wallBg;
+      wallEl.style.borderColor = theme.border;
+
+      const charSvg = renderAnimalCrossingSVG(room.character);
+
+      document.getElementById('room-header-avatar').innerHTML = charSvg;
+      document.getElementById('room-floor-badge').textContent = `${room.floor} · ${room.roomNumber}`;
+      document.getElementById('room-owner-badge').textContent = `작가: ${room.artistName}`;
+      document.getElementById('room-title-display').textContent = room.roomTitle;
+      document.getElementById('room-motto-display').textContent = room.motto || '작가님의 특별한 전시 공간입니다.';
+
+      document.getElementById('room-floor-character').innerHTML = charSvg;
+      document.getElementById('floor-char-name').textContent = `${room.artistName} 작가`;
+      document.getElementById('floor-char-bubble').textContent = `"${room.roomTitle}에 와 주셔서 반가워요!"`;
+
+      const slotsGrid = document.getElementById('gallery-slots-grid');
+      slotsGrid.innerHTML = '';
+
+      const fallbackImg = createEmptyCanvasPlaceholderDataUrl();
+
+      room.slots.forEach((art, idx) => {
+        const isCenter = idx === 1;
+        const colWrap = document.createElement('div');
+        colWrap.className = `relative flex flex-col items-center ${isCenter ? 'sm:-translate-y-3' : ''}`;
+
+        const spot = document.createElement('div');
+        spot.className = 'spotlight-cone w-36 h-12 -mb-2 rounded-full';
+        colWrap.appendChild(spot);
+
+        if (art) {
+          const frameMeta = FRAME_META[art.frameStyle] || FRAME_META.wood;
+          const card = document.createElement('div');
+          card.className = 'w-full max-w-[230px] flex flex-col items-center group cursor-pointer';
+          card.innerHTML = `
+            <div class="${frameMeta.cssClass} w-full transition-transform duration-200 group-hover:scale-[1.03]">
+              <div class="bg-[#fffdf9] p-1.5 rounded">
+                <img
+                  src="${art.imageUrl}"
+                  alt="${escapeHtml(art.title)}"
+                  onerror="this.src='${fallbackImg}'"
+                  class="w-full aspect-square object-cover rounded-[4px]"
+                />
+              </div>
+            </div>
+            <div class="w-[94%] -mt-1 bg-[#fffdf9] border-2 border-[#d4b483] rounded-2xl px-3 py-2 shadow-md text-center">
+              <div class="text-[10px] font-bold text-[#8c5d32] mb-0.5">${SLOT_LABELS[idx]} · ${frameMeta.label}</div>
+              <div class="text-xs sm:text-sm font-extrabold text-[#3b2f2f] line-clamp-1">${escapeHtml(art.title)}</div>
+              <p class="text-[11px] text-[#6d5949] line-clamp-2 mt-0.5 leading-snug">${escapeHtml(art.description)}</p>
+            </div>
+          `;
+          card.addEventListener('click', () => openArtDetailModal(idx));
+          colWrap.appendChild(card);
+        } else {
+          const emptyBox = document.createElement('div');
+          emptyBox.className =
+            'w-full max-w-[220px] aspect-square rounded-2xl border-3 border-dashed border-[#9c6b3d]/60 bg-[#fffdf9]/55 flex flex-col items-center justify-center p-4 text-center cursor-pointer hover:bg-[#fffdf9]/85 transition';
+          emptyBox.innerHTML = `
+            <span class="text-2xl mb-1.5 opacity-80">🖼️</span>
+            <span class="text-xs font-extrabold text-[#6b4f35]">${SLOT_LABELS[idx]} (빈 벽면)</span>
+            <span class="text-[11px] text-[#8a6d52] mt-1">여기를 눌러 이 벽면에<br/>작품 설치하기</span>
+          `;
+          emptyBox.addEventListener('click', () => {
+            state.selectedSlotIndex = idx;
+            state.activeStudioTab = 'art';
+            saveState();
+            renderAll();
+            document.getElementById('tab-art-studio').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+          colWrap.appendChild(emptyBox);
+        }
+
+        slotsGrid.appendChild(colWrap);
+      });
+    }
+
+    function renderGuestbook() {
+      const room = getCurrentRoom();
+      const listEl = document.getElementById('guestbook-list');
+      const countEl = document.getElementById('guestbook-count');
+      const selectEl = document.getElementById('gb-visitor-select');
+
+      const prevSelected = selectEl.value;
+      selectEl.innerHTML = '<option value="">직접 입력하기</option>';
+      state.rooms.forEach((r) => {
+        const opt = document.createElement('option');
+        opt.value = r.artistName;
+        opt.textContent = `${r.artistName} (${r.floor} ${r.roomNumber})`;
+        selectEl.appendChild(opt);
+      });
+      if ([...selectEl.options].some((o) => o.value === prevSelected)) {
+        selectEl.value = prevSelected;
+      }
+
+      if (!room) {
+        countEl.textContent = '0개';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      countEl.textContent = `${room.guestbook.length}개`;
+      const fallbackChar = room.character || createDefaultCharacter();
+
+      if (room.guestbook.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 bg-[#faf3e3] rounded-2xl border-2 border-dashed border-[#dcc6a1] text-xs sm:text-sm text-[#7a6350]">
+            아직 남겨진 방명록이 없어요. 첫 번째 감상평을 남겨보세요!
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      room.guestbook.forEach((entry) => {
+        const matchedVisitorRoom = state.rooms.find((r) => r.artistName === entry.author);
+        const avatarChar = matchedVisitorRoom
+          ? matchedVisitorRoom.character
+          : (entry.character || fallbackChar);
+        const item = document.createElement('div');
+        item.className = 'p-3.5 rounded-2xl bg-[#fffdf9] border-2 border-[#eadbc0] flex items-start gap-3';
+        item.innerHTML = `
+          <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#dcc6a1] shrink-0 bg-[#f3e7d3]">
+            ${renderAnimalCrossingSVG(avatarChar)}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-extrabold text-sm text-[#3b2f2f]">${escapeHtml(entry.author)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#fef3c7] text-[#92400e]">
+                  ${escapeHtml(entry.mood || '✨ 반짝반짝 감동')}
+                </span>
+              </div>
+              <span class="text-[11px] text-[#9c846e]">${escapeHtml(entry.createdAt)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#4a3b30] mt-1.5 whitespace-pre-line break-words">${escapeHtml(entry.message)}</p>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    function renderTeacherMemo() {
+      const room = getCurrentRoom();
+      const memoEl = document.getElementById('input-teacher-memo');
+      memoEl.value = room ? (room.teacherMemo || '') : '';
+      memoEl.disabled = !room;
+    }
+
+    function renderCharCustomizer() {
+      const room = getCurrentRoom();
+      const char = room ? room.character : createDefaultCharacter();
+
+      const isCharTab = state.activeStudioTab === 'char';
+      document.getElementById('tab-char-studio').className = `py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+        isCharTab ? 'bg-[#52b788] text-white shadow-sm' : 'text-[#5c4738] hover:bg-white/60'
+      }`;
+      document.getElementById('tab-art-studio').className = `py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+        !isCharTab ? 'bg-[#52b788] text-white shadow-sm' : 'text-[#5c4738] hover:bg-white/60'
+      }`;
+      document.getElementById('panel-char-studio').classList.toggle('hidden', !isCharTab);
+      document.getElementById('panel-art-studio').classList.toggle('hidden', isCharTab);
+
+      document.getElementById('char-preview-box').innerHTML = renderAnimalCrossingSVG(char);
+      document.getElementById('input-artist-name').value = room ? room.artistName : '';
+      document.getElementById('input-room-title').value = room ? room.roomTitle : '';
+      document.getElementById('select-room-floor').value = room ? room.floor : '1층';
+      document.getElementById('select-wall-theme').value = room ? room.wallTheme : 'cream';
+      document.getElementById('input-room-motto').value = room ? room.motto : '';
+
+      document.querySelectorAll('[data-part]').forEach((group) => {
+        const partKey = group.getAttribute('data-part');
+        const currentVal = char[partKey];
+        group.querySelectorAll('.part-btn').forEach((btn) => {
+          const val = btn.getAttribute('data-val');
+          const selected = String(val) === String(currentVal);
+          if (btn.classList.contains('w-7')) {
+            btn.classList.toggle('ring-3', selected);
+            btn.classList.toggle('ring-[#2d6a4f]', selected);
+            btn.classList.toggle('border-[#2b2118]', selected);
+            btn.classList.toggle('border-black/20', !selected);
+          } else {
+            btn.classList.toggle('bg-[#2d6a4f]', selected);
+            btn.classList.toggle('text-white', selected);
+            btn.classList.toggle('border-[#1b4332]', selected);
+            btn.classList.toggle('bg-[#f9f3e6]', !selected);
+            btn.classList.toggle('text-[#4b382a]', !selected);
+            btn.classList.toggle('border-[#dcc6a1]', !selected);
+          }
+        });
+      });
+    }
+
+    function renderArtStudio() {
+      const room = getCurrentRoom();
+      const slotIdx = state.selectedSlotIndex;
+      const existingArt = room ? room.slots[slotIdx] : null;
+
+      document.getElementById('studio-target-room-name').textContent = room
+        ? `${room.floor} ${room.roomNumber} · ${room.roomTitle} (${room.artistName})`
+        : '전시장을 먼저 등록해주세요';
+
+      document.querySelectorAll('.slot-choice-btn').forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-slot'));
+        const active = idx === slotIdx;
+        const hasArt = Boolean(room && room.slots[idx]);
+        btn.className = `slot-choice-btn py-2 px-2 rounded-xl border-2 text-xs font-extrabold transition ${
+          active
+            ? 'bg-[#2d6a4f] text-white border-[#1b4332]'
+            : 'bg-white text-[#4b382a] border-[#dcc6a1] hover:bg-[#faf3e3]'
+        }`;
+        btn.innerHTML = `${SLOT_LABELS[idx]}<div class="text-[10px] opacity-80">${hasArt ? '작품 있음' : '비어있음'}</div>`;
+      });
+
+      document.querySelectorAll('.frame-choice-btn').forEach((btn) => {
+        const frameKey = btn.getAttribute('data-frame');
+        const active = frameKey === state.selectedFrameStyle;
+        btn.classList.toggle('border-[#2d6a4f]', active);
+        btn.classList.toggle('bg-[#e9f5db]', active);
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-[#52b788]', active);
+        btn.classList.toggle('border-[#dcc6a1]', !active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('ring-2', false);
+      });
+
+      const previewImg = document.getElementById('art-draft-preview');
+      const placeholderEl = document.getElementById('art-draft-placeholder');
+      const statusEl = document.getElementById('art-image-status');
+      const activePreviewUrl = state.draftArtworkUrl || (existingArt ? existingArt.imageUrl : '');
+
+      if (activePreviewUrl) {
+        previewImg.src = activePreviewUrl;
+        previewImg.classList.remove('hidden');
+        placeholderEl.classList.add('hidden');
+        statusEl.textContent = state.draftArtworkUrl
+          ? '새 그림이 준비되었습니다! "벽면에 설치하기"를 누르면 걸립니다.'
+          : '현재 벽면에 걸린 그림이 표시되고 있습니다.';
+      } else {
+        previewImg.src = '';
+        previewImg.classList.add('hidden');
+        placeholderEl.classList.remove('hidden');
+        statusEl.textContent = '그림 파일을 선택하거나 카메라로 촬영해주세요.';
+      }
+
+      const titleInput = document.getElementById('input-art-title');
+      const descInput = document.getElementById('input-art-desc');
+      if (titleInput.dataset.boundSlot !== String(slotIdx)) {
+        titleInput.value = existingArt ? existingArt.title : '';
+        descInput.value = existingArt ? existingArt.description : '';
+        if (existingArt && existingArt.frameStyle) {
+          state.selectedFrameStyle = existingArt.frameStyle;
+        }
+        titleInput.dataset.boundSlot = String(slotIdx);
+      }
+    }
+
+    function renderBuildingDirectory() {
+      const container = document.getElementById('building-directory-list');
+      container.innerHTML = '';
+
+      if (state.rooms.length === 0) {
+        container.innerHTML = `
+          <div class="text-xs text-[#7a6350] bg-[#faf3e3] p-3 rounded-2xl border border-dashed border-[#dcc6a1] text-center">
+            등록된 전시장이 없습니다. "➕ 새 작가 등록"으로 첫 전시관을 열어보세요.
+          </div>
+        `;
+        return;
+      }
+
+      state.rooms.forEach((room) => {
+        const artCount = room.slots.filter(Boolean).length;
+        const isCurrent = !state.overviewOpen && room.id === state.currentRoomId;
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = `w-full p-2.5 rounded-2xl border-2 flex items-center justify-between gap-2 text-left transition ${
+          isCurrent
+            ? 'bg-[#e9f5db] border-[#52b788]'
+            : 'bg-[#fffdf9] border-[#eadbc0] hover:bg-[#faf3e3]'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl overflow-hidden border border-[#d8be94] shrink-0">
+              ${renderAnimalCrossingSVG(room.character)}
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-[#2d6a4f]">${room.floor} ${room.roomNumber} · ${escapeHtml(room.artistName)}</div>
+              <div class="text-xs font-bold text-[#3b2f2f] truncate">${escapeHtml(room.roomTitle)}</div>
+            </div>
+          </div>
+          <div class="text-[11px] font-bold px-2 py-1 rounded-full bg-[#f3e7d3] text-[#5c4738] shrink-0">
+            작품 ${artCount}/3 · 방명록 ${room.guestbook.length}
+          </div>
+        `;
+        row.addEventListener('click', () => {
+          state.currentRoomId = room.id;
+          state.overviewOpen = false;
+          saveState();
+          renderAll();
+        });
+        container.appendChild(row);
+      });
+    }
+
+    function openNewRoomModal() {
+      const modal = document.getElementById('new-room-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNewRoomModal() {
+      const modal = document.getElementById('new-room-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function ensureRoomExistsOrPrompt() {
+      const room = getCurrentRoom();
+      if (!room) {
+        showToast('먼저 "➕ 새 작가 등록"으로 전시장을 만들어주세요!', 'warn');
+        openNewRoomModal();
+        return null;
+      }
+      return room;
+    }
+
+    function exportAllDataAsJson() {
+      const payload = {
+        appName: '우리 반 아트 빌딩',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        currentRoomId: state.currentRoomId,
+        rooms: state.rooms.map((room) => ({
+          id: room.id,
+          floor: room.floor,
+          roomNumber: room.roomNumber,
+          artistName: room.artistName,
+          roomTitle: room.roomTitle,
+          wallTheme: room.wallTheme,
+          motto: room.motto,
+          teacherMemo: room.teacherMemo || '',
+          character: room.character,
+          artworks: room.slots.map((art, slotIndex) =>
+            art
+              ? {
+                  slotIndex,
+                  wallLabel: SLOT_LABELS[slotIndex],
+                  title: art.title,
+                  description: art.description,
+                  frameStyle: art.frameStyle,
+                  imageUrl: art.imageUrl
+                }
+              : null
+          ),
+          slots: room.slots,
+          guestbook: room.guestbook
+        }))
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `우리반_아트빌딩_전체데이터_${dateStamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('전체 데이터(.json) 파일이 다운로드되었어요! ⬇️');
+    }
+
+    function importDataFromJsonFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const rawRooms = Array.isArray(parsed)
+            ? parsed
+            : Array.isArray(parsed.rooms)
+            ? parsed.rooms
+            : null;
+
+          if (!rawRooms) {
+            showToast('올바른 우리 반 아트 빌딩 .json 저장 파일이 아니에요.', 'error');
+            return;
+          }
+
+          const restoredRooms = rawRooms.map((r, idx) => {
+            const slotsFromArtworks = Array.isArray(r.artworks)
+              ? [0, 1, 2].map((sIdx) => {
+                  const found = r.artworks.find((item) => item && Number(item.slotIndex) === sIdx);
+                  if (!found) return null;
+                  return {
+                    title: found.title || '',
+                    description: found.description || '',
+                    frameStyle: found.frameStyle || 'wood',
+                    imageUrl: found.imageUrl || ''
+                  };
+                })
+              : null;
+
+            return normalizeRoom(
+              {
+                ...r,
+                slots: r.slots || slotsFromArtworks || [null, null, null]
+              },
+              idx
+            );
+          });
+
+          stopCamera();
+          state = {
+            ...createInitialState(),
+            rooms: restoredRooms,
+            currentRoomId: restoredRooms.some((rm) => rm.id === parsed.currentRoomId)
+              ? parsed.currentRoomId
+              : (restoredRooms[0] ? restoredRooms[0].id : null),
+            overviewOpen: restoredRooms.length === 0
+          };
+          document.getElementById('input-art-title').dataset.boundSlot = '';
+          saveState();
+          renderAll();
+          showToast(`저장된 데이터(${restoredRooms.length}개 전시장)를 불러왔어요! ⬆️`);
+        } catch (err) {
+          console.error('JSON 불러오기 실패:', err);
+          showToast('JSON 파일을 읽는 중 오류가 발생했어요.', 'error');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function setupEventListeners() {
+      document.getElementById('btn-building-overview').addEventListener('click', () => {
+        state.overviewOpen = true;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btn-close-overview').addEventListener('click', () => {
+        if (state.rooms.length === 0) {
+          showToast('먼저 "➕ 새 작가 등록"으로 전시장을 만들어주세요!', 'warn');
+          openNewRoomModal();
+          return;
+        }
+        state.overviewOpen = false;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btn-overview-add-room').addEventListener('click', openNewRoomModal);
+      document.getElementById('btn-open-new-room').addEventListener('click', openNewRoomModal);
+      document.getElementById('btn-close-new-room').addEventListener('click', closeNewRoomModal);
+      document.getElementById('btn-cancel-new-room').addEventListener('click', closeNewRoomModal);
+
+      document.getElementById('new-room-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'new-room-modal') closeNewRoomModal();
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', exportAllDataAsJson);
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) importDataFromJsonFile(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('tab-char-studio').addEventListener('click', () => {
+        state.activeStudioTab = 'char';
+        saveState();
+        renderCharCustomizer();
+      });
+
+      document.getElementById('tab-art-studio').addEventListener('click', () => {
+        state.activeStudioTab = 'art';
+        const room = getCurrentRoom();
+        const titleInput = document.getElementById('input-art-title');
+        const descInput = document.getElementById('input-art-desc');
+        const existingArt = room ? room.slots[state.selectedSlotIndex] : null;
+        titleInput.value = existingArt ? existingArt.title : '';
+        descInput.value = existingArt ? existingArt.description : '';
+        titleInput.dataset.boundSlot = String(state.selectedSlotIndex);
+        saveState();
+        renderCharCustomizer();
+        renderArtStudio();
+      });
+
+      document.getElementById('btn-prev-room').addEventListener('click', () => {
+        if (!state.rooms.length) return;
+        const idx = state.rooms.findIndex((r) => r.id === state.currentRoomId);
+        const prevIdx = (idx - 1 + state.rooms.length) % state.rooms.length;
+        state.currentRoomId = state.rooms[prevIdx].id;
+        state.overviewOpen = false;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btn-next-room').addEventListener('click', () => {
+        if (!state.rooms.length) return;
+        const idx = state.rooms.findIndex((r) => r.id === state.currentRoomId);
+        const nextIdx = (idx + 1) % state.rooms.length;
+        state.currentRoomId = state.rooms[nextIdx].id;
+        state.overviewOpen = false;
+        saveState();
+        renderAll();
+      });
+
+      document.querySelectorAll('[data-part] .part-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const room = ensureRoomExistsOrPrompt();
+          if (!room) return;
+          const group = btn.closest('[data-part]');
+          const partKey = group.getAttribute('data-part');
+          const val = btn.getAttribute('data-val');
+          room.character[partKey] = val;
+          saveState();
+          renderCurrentRoom();
+          renderCharCustomizer();
+          renderBuildingOverview();
+          renderBuildingDirectory();
+        });
+      });
+
+      document.getElementById('select-room-floor').addEventListener('change', (e) => {
+        const room = ensureRoomExistsOrPrompt();
+        if (!room) return;
+        room.floor = e.target.value;
+        saveState();
+        renderAll();
+        showToast(`전시장 층이 ${room.floor}으로 변경되었어요!`);
+      });
+
+      document.getElementById('select-wall-theme').addEventListener('change', (e) => {
+        const room = ensureRoomExistsOrPrompt();
+        if (!room) return;
+        room.wallTheme = e.target.value;
+        saveState();
+        renderCurrentRoom();
+        showToast('전시장 벽지 무드가 바뀌었어요!');
+      });
+
+      document.getElementById('btn-random-char').addEventListener('click', () => {
+        const room = ensureRoomExistsOrPrompt();
+        if (!room) return;
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        room.character = {
+          faceShape: pick(['round', 'chubby', 'egg']),
+          skinColor: pick(['#ffe0bd', '#f5cba7', '#e0ac69', '#fff0e5']),
+          hairStyle: pick(['bob', 'pigtails', 'sprout', 'curly']),
+          hairColor: pick(['#6f4e37', '#f4a261', '#2b2d42', '#e5989b']),
+          eyeStyle: pick(['dot', 'sparkle', 'happy']),
+          noseStyle: pick(['button', 'triangle', 'none']),
+          mouthStyle: pick(['cat', 'smile', 'o']),
+          outfitStyle: pick(['knit_mint', 'cardigan_cream', 'overall_sky', 'hoodie_coral']),
+          accessory: pick(['none', 'glasses', 'ribbon', 'beret']),
+          bgTheme: pick(['meadow', 'sunset', 'starry', 'sakura'])
+        };
+        saveState();
+        renderCurrentRoom();
+        renderCharCustomizer();
+        renderBuildingOverview();
+        renderBuildingDirectory();
+        showToast('동숲 감성 랜덤 캐릭터가 뽑혔어요! ✨');
+      });
+
+      document.getElementById('btn-save-char').addEventListener('click', () => {
+        const room = ensureRoomExistsOrPrompt();
+        if (!room) return;
+        const nameVal = document.getElementById('input-artist-name').value.trim();
+        const titleVal = document.getElementById('input-room-title').value.trim();
+        const floorVal = document.getElementById('select-room-floor').value;
+        const wallVal = document.getElementById('select-wall-theme').value;
+        const mottoVal = document.getElementById('input-room-motto').value.trim();
+
+        if (!nameVal || !titleVal) {
+          showToast('작가 이름과 전시장 이름을 모두 입력해주세요!', 'warn');
+          return;
+        }
+
+        room.artistName = nameVal;
+        room.roomTitle = titleVal;
+        room.floor = floorVal;
+        room.wallTheme = wallVal;
+        room.motto = mottoVal;
+        saveState();
+        renderAll();
+        showToast('캐릭터와 전시장 정보가 저장되었어요! 🌿');
+      });
+
+      document.getElementById('input-teacher-memo').addEventListener('input', (e) => {
+        const room = getCurrentRoom();
+        if (!room) return;
+        room.teacherMemo = e.target.value;
+        saveState();
+      });
+
+      document.querySelectorAll('.slot-choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-slot'));
+          state.selectedSlotIndex = idx;
+          state.draftArtworkUrl = '';
+          const room = getCurrentRoom();
+          const existing = room ? room.slots[idx] : null;
+          const titleInput = document.getElementById('input-art-title');
+          const descInput = document.getElementById('input-art-desc');
+          titleInput.value = existing ? existing.title : '';
+          descInput.value = existing ? existing.description : '';
+          titleInput.dataset.boundSlot = String(idx);
+          if (existing && existing.frameStyle) {
+            state.selectedFrameStyle = existing.frameStyle;
+          }
+          saveState();
+          renderArtStudio();
+        });
+      });
+
+      document.querySelectorAll('.frame-choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedFrameStyle = btn.getAttribute('data-frame');
+          saveState();
+          renderArtStudio();
+        });
+      });
+
+      const handleImageFileInput = (file) => {
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('이미지 파일만 업로드할 수 있어요!', 'warn');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          compressImageDataUrl(reader.result, 760, 0.82, (compressed) => {
+            state.draftArtworkUrl = compressed;
+            renderArtStudio();
+            showToast('그림이 준비되었어요! 제목과 설명을 적고 벽면에 설치해보세요.');
+          });
+        };
+        reader.readAsDataURL(file);
+      };
+
+      document.getElementById('input-art-file').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        handleImageFileInput(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('input-mobile-camera').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        handleImageFileInput(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-toggle-camera').addEventListener('click', startCamera);
+      document.getElementById('btn-stop-camera').addEventListener('click', stopCamera);
+      document.getElementById('btn-capture-photo').addEventListener('click', captureCameraPhoto);
+
+      document.getElementById('btn-mount-art').addEventListener('click', () => {
+        const room = ensureRoomExistsOrPrompt();
+        if (!room) return;
+        const slotIdx = state.selectedSlotIndex;
+        const existing = room.slots[slotIdx];
+        const title = document.getElementById('input-art-title').value.trim();
+        const description = document.getElementById('input-art-desc').value.trim();
+        const finalImgUrl = state.draftArtworkUrl || (existing ? existing.imageUrl : '');
+
+        if (!finalImgUrl) {
+          showToast('먼저 그림 파일을 선택하거나 카메라로 찍어주세요!', 'warn');
+          return;
+        }
+        if (!title) {
+          showToast('작품 제목을 입력해주세요!', 'warn');
+          return;
+        }
+
+        room.slots[slotIdx] = {
+          title,
+          description: description || '작가가 정성껏 그린 작품입니다.',
+          frameStyle: state.selectedFrameStyle,
+          imageUrl: finalImgUrl
+        };
+
+        state.draftArtworkUrl = '';
+        state.overviewOpen = false;
+        saveState();
+        renderAll();
+        showToast(`${SLOT_LABELS[slotIdx]}에 "${title}" 작품이 설치되었어요! 🖼️`);
+      });
+
+      document.getElementById('btn-clear-slot').addEventListener('click', () => {
+        const room = ensureRoomExistsOrPrompt();
+        if (!room) return;
+        const slotIdx = state.selectedSlotIndex;
+        room.slots[slotIdx] = null;
+        state.draftArtworkUrl = '';
+        document.getElementById('input-art-title').value = '';
+        document.getElementById('input-art-desc').value = '';
+        saveState();
+        renderCurrentRoom();
+        renderArtStudio();
+        renderBuildingOverview();
+        renderBuildingDirectory();
+        showToast(`${SLOT_LABELS[slotIdx]}의 작품을 내렸어요.`);
+      });
+
+      const updateMoodButtons = () => {
+        document.querySelectorAll('.gb-mood-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-mood') === selectedMood;
+          btn.classList.toggle('bg-[#52b788]', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('border-[#2d6a4f]', active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('text-[#4b382a]', !active);
+          btn.classList.toggle('border-[#dcc6a1]', !active);
+        });
+      };
+      updateMoodButtons();
+
+      document.getElementById('gb-visitor-select').addEventListener('change', (e) => {
+        if (e.target.value) {
+          document.getElementById('gb-author').value = e.target.value;
+        }
+      });
+
+      document.querySelectorAll('.gb-mood-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedMood = btn.getAttribute('data-mood');
+          updateMoodButtons();
+        });
+      });
+
+      document.getElementById('guestbook-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const room = ensureRoomExistsOrPrompt();
+        if (!room) return;
+
+        const author = document.getElementById('gb-author').value.trim();
+        const message = document.getElementById('gb-message').value.trim();
+        if (!author || !message) {
+          showToast('방문자 이름과 방명록 내용을 모두 입력해주세요!', 'warn');
+          return;
+        }
+
+        const now = new Date();
+        const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const visitorRoom = state.rooms.find((r) => r.artistName === author);
+
+        room.guestbook.unshift({
+          id: 'gb-' + Date.now(),
+          author,
+          mood: selectedMood,
+          message,
+          createdAt: timeStr,
+          character: JSON.parse(
+            JSON.stringify((visitorRoom && visitorRoom.character) || room.character || createDefaultCharacter())
+          )
+        });
+
+        document.getElementById('gb-message').value = '';
+        saveState();
+        renderGuestbook();
+        renderBuildingOverview();
+        renderBuildingDirectory();
+        showToast(`${room.artistName} 작가의 방명록에 따뜻한 글을 남겼어요! 📒`);
+      });
+
+      document.getElementById('btn-close-art-modal').addEventListener('click', closeArtDetailModal);
+      document.getElementById('art-detail-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'art-detail-modal') closeArtDetailModal();
+      });
+
+      document.getElementById('btn-edit-from-modal').addEventListener('click', () => {
+        const room = getCurrentRoom();
+        if (!room || modalSlotIndex === null) return;
+        const art = room.slots[modalSlotIndex];
+        state.selectedSlotIndex = modalSlotIndex;
+        state.activeStudioTab = 'art';
+        state.draftArtworkUrl = '';
+        if (art && art.frameStyle) state.selectedFrameStyle = art.frameStyle;
+
+        const titleInput = document.getElementById('input-art-title');
+        const descInput = document.getElementById('input-art-desc');
+        titleInput.value = art ? art.title : '';
+        descInput.value = art ? art.description : '';
+        titleInput.dataset.boundSlot = String(modalSlotIndex);
+
+        closeArtDetailModal();
+        saveState();
+        renderCharCustomizer();
+        renderArtStudio();
+      });
+
+      document.getElementById('btn-move-slot-modal').addEventListener('click', () => {
+        const room = getCurrentRoom();
+        if (!room || modalSlotIndex === null) return;
+        const nextIdx = (modalSlotIndex + 1) % room.slots.length;
+        const temp = room.slots[nextIdx];
+        room.slots[nextIdx] = room.slots[modalSlotIndex];
+        room.slots[modalSlotIndex] = temp;
+
+        state.selectedSlotIndex = nextIdx;
+        saveState();
+        renderCurrentRoom();
+        renderArtStudio();
+        openArtDetailModal(nextIdx);
+        showToast(`작품을 ${SLOT_LABELS[nextIdx]}으로 옮겼어요! ↔️`);
+      });
+
+      document.getElementById('new-room-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const artistName = document.getElementById('new-room-artist').value.trim();
+        const roomTitle = document.getElementById('new-room-title').value.trim();
+        const floor = document.getElementById('new-room-floor').value;
+        const wallTheme = document.getElementById('new-room-wall').value;
+        const motto = document.getElementById('new-room-motto').value.trim();
+
+        if (!artistName || !roomTitle) return;
+
+        const floorDigit = parseInt(floor, 10) || 1;
+        const sameFloorCount = state.rooms.filter((r) => r.floor === floor).length;
+        const roomNumber = `${floorDigit}0${sameFloorCount + 1}호`;
+
+        const newRoom = normalizeRoom({
+          id: 'room-' + Date.now(),
+          floor,
+          roomNumber,
+          artistName,
+          roomTitle,
+          wallTheme,
+          motto: motto || `${artistName} 작가의 새로운 전시 공간입니다!`,
+          teacherMemo: '',
+          character: createDefaultCharacter(),
+          slots: [null, null, null],
+          guestbook: []
+        });
+
+        state.rooms.push(newRoom);
+        state.currentRoomId = newRoom.id;
+        state.overviewOpen = false;
+        state.selectedSlotIndex = 1;
+        state.draftArtworkUrl = '';
+        document.getElementById('input-art-title').dataset.boundSlot = '';
+        saveState();
+        document.getElementById('new-room-form').reset();
+        closeNewRoomModal();
+        renderAll();
+        showToast(`${floor} ${roomNumber} ${artistName} 작가의 전시장(${roomTitle})이 문을 열었어요! 🎉`);
+      });
+    }
+
+    async function startCamera() {
+      const box = document.getElementById('camera-box');
+      const video = document.getElementById('camera-video');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('이 브라우저에서는 카메라가 지원되지 않아요. 파일 선택이나 모바일 촬영 버튼을 이용해주세요.', 'warn');
+        return;
+      }
+      try {
+        stopCamera();
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        video.srcObject = cameraStream;
+        box.classList.remove('hidden');
+      } catch (err) {
+        console.error('카메라 접근 오류:', err);
+        showToast('카메라 권한이 없거나 장치를 찾을 수 없어요. 파일 업로드나 모바일 촬영을 이용해보세요.', 'warn');
+      }
+    }
+
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((t) => t.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById('camera-video');
+      if (video) video.srcObject = null;
+      const box = document.getElementById('camera-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function captureCameraPhoto() {
+      const video = document.getElementById('camera-video');
+      const canvas = document.getElementById('camera-canvas');
+      if (!video || !video.videoWidth) {
+        showToast('카메라 화면이 아직 준비되지 않았어요.', 'warn');
+        return;
+      }
+      const size = Math.min(video.videoWidth, video.videoHeight);
+      const sx = Math.floor((video.videoWidth - size) / 2);
+      const sy = Math.floor((video.videoHeight - size) / 2);
+      canvas.width = 640;
+      canvas.height = 640;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, sx, sy, size, size, 0, 0, 640, 640);
+      state.draftArtworkUrl = canvas.toDataURL('image/jpeg', 0.85);
+      stopCamera();
+      renderArtStudio();
+      showToast('작품 사진이 촬영되었어요! 📸');
+    }
+
+    function compressImageDataUrl(dataUrl, maxDim, quality, callback) {
+      if (String(dataUrl).startsWith('data:image/svg+xml')) {
+        callback(dataUrl);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        try {
+          callback(canvas.toDataURL('image/jpeg', quality));
+        } catch (err) {
+          callback(dataUrl);
+        }
+      };
+      img.onerror = () => callback(createEmptyCanvasPlaceholderDataUrl());
+      img.src = dataUrl;
+    }
+
+    function openArtDetailModal(slotIdx) {
+      const room = getCurrentRoom();
+      if (!room) return;
+      const art = room.slots[slotIdx];
+      if (!art) return;
+
+      modalSlotIndex = slotIdx;
+      const frameMeta = FRAME_META[art.frameStyle] || FRAME_META.wood;
+      const fallbackImg = createEmptyCanvasPlaceholderDataUrl();
+
+      document.getElementById('modal-art-slot-label').textContent =
+        `${room.floor} ${room.roomNumber} · ${room.artistName} 작가 · ${SLOT_LABELS[slotIdx]} (${frameMeta.label})`;
+
+      const wrap = document.getElementById('modal-art-frame-wrap');
+      wrap.className = `max-w-[280px] mx-auto ${frameMeta.cssClass}`;
+
+      const img = document.getElementById('modal-art-img');
+      img.src = art.imageUrl;
+      img.alt = art.title;
+      img.onerror = () => {
+        img.src = fallbackImg;
+      };
+
+      document.getElementById('modal-art-title').textContent = art.title;
+      document.getElementById('modal-art-desc').textContent = art.description;
+
+      const modal = document.getElementById('art-detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeArtDetailModal() {
+      const modal = document.getElementById('art-detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalSlotIndex = null;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setupEventListeners();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
