@@ -149,18 +149,12 @@
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-[#3b2f2f]">우리 반 아트 빌딩</h1>
-            <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-[#e9f5db] text-[#2d6a4f] border border-[#95d5b2]">
-              학생 창작 전시장
-            </span>
-          </div>
-          <p class="text-xs text-[#7a6350] hidden sm:block">
-            나만의 동숲 캐릭터와 전시장을 꾸미고, 그림을 촬영·설치하며 친구들과 방명록을 남겨보세요!
-          </p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 flex-wrap">
+        <span id="sync-status-badge" class="px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-[#f3e7d3] text-[#5c4738] border-2 border-[#d8be94]" title="현재 동기화 상태">
+          💾 로컬 저장 중
+        </span>
+        <button id="btn-sync-settings" type="button" class="ac-btn px-3 py-2 text-xs sm:text-sm bg-[#ede9fe] text-[#5b21b6] border-2 border-[#a78bfa]">
+          🔗 학급 동기화 설정
+        </button>
         <button id="btn-building-overview" type="button" class="ac-btn px-3.5 py-2 text-xs sm:text-sm bg-[#d8f3dc] text-[#1b4332] border-2 border-[#52b788]">
           🏢 건물 전체 보기
         </button>
@@ -174,6 +168,31 @@
           ⬆️ 저장 파일 불러오기
         </label>
         <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+    </div>
+
+    <!-- 현재 접속/관람 중인 내 프로필 바 -->
+    <div class="bg-[#fffdf7] border-t border-[#eadbc0]">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-extrabold text-[#2d6a4f]">👤 지금 구경/활동 중인 내 이름:</span>
+          <select id="select-active-viewer" class="px-2.5 py-1 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-xs font-bold text-[#3b2f2f]">
+            <option value="">직접 입력 / 미선택</option>
+          </select>
+          <input
+            id="input-active-viewer"
+            type="text"
+            maxlength="20"
+            placeholder="내 이름 입력 (방명록에 자동 연결)"
+            class="px-2.5 py-1 rounded-xl bg-white border-2 border-[#d8be94] text-xs text-[#3b2f2f] w-44 sm:w-52"
+          />
+          <button id="btn-go-my-room" type="button" class="ac-btn px-2.5 py-1 text-[11px] bg-[#e9f5db] text-[#1b4332] border border-[#74c69d]">
+            내 전시장 바로가기
+          </button>
+        </div>
+        <div id="sync-helper-caption" class="text-[11px] text-[#78614e]">
+          같은 기기·브라우저 탭은 실시간 자동 공유되며, 별도 기기는 파일 합치기(.json) 또는 학급 동기화 설정으로 함께 볼 수 있어요.
+        </div>
       </div>
     </div>
 
@@ -749,46 +768,96 @@
         <p class="text-xs text-[#78614e] mt-0.5">우리 반 아트 빌딩에 나만의 전시관을 열고 캐릭터와 작품을 등록해보세요.</p>
       </div>
 
-      <form id="new-room-form" class="space-y-3">
+  <!-- 저장 파일 불러오기: 기존 데이터와 합치기(병합) vs 전체 덮어쓰기 선택 모달 -->
+  <div id="import-mode-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="ac-card max-w-md w-full p-5 sm:p-6 space-y-4 relative">
+      <button id="btn-close-import-modal" type="button" class="ac-btn absolute top-4 right-4 w-9 h-9 bg-[#f5ebd6] text-[#4b382a] border-2 border-[#d5bc94] flex items-center justify-center text-sm">
+        ✕
+      </button>
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#fef3c7] text-[#92400e]">JSON 파일 불러오기</span>
+        <h3 class="text-xl font-extrabold text-[#3b2f2f] mt-1">불러오기 방식을 선택해주세요</h3>
+        <p id="import-file-summary" class="text-xs text-[#78614e] mt-1">
+          선택한 파일의 작가·작품·방명록 데이터를 어떻게 반영할까요?
+        </p>
+      </div>
+
+      <div class="space-y-2.5">
+        <button id="btn-import-merge" type="button" class="w-full p-3.5 rounded-2xl bg-[#e9f5db] hover:bg-[#d8f3dc] border-2 border-[#52b788] text-left transition">
+          <div class="text-sm font-extrabold text-[#1b4332]">🤝 기존 데이터와 합치기 (친구 작품·방명록 유지)</div>
+          <p class="text-xs text-[#2d6a4f] mt-0.5">
+            현재 화면에 있는 작가·작품·방명록을 지우지 않고 파일의 내용과 합쳐서 한 건물에서 함께 봅니다.
+          </p>
+        </button>
+
+        <button id="btn-import-overwrite" type="button" class="w-full p-3.5 rounded-2xl bg-[#fff7ed] hover:bg-[#ffedd5] border-2 border-[#f59e0b] text-left transition">
+          <div class="text-sm font-extrabold text-[#9a3412]">♻️ 전체 덮어쓰기 (파일 내용으로 교체)</div>
+          <p class="text-xs text-[#7c2d12] mt-0.5">
+            기존 데이터를 지우고 선택한 저장 파일의 전체 전시관 상태로 바꿉니다.
+          </p>
+        </button>
+      </div>
+
+      <div class="flex justify-end">
+        <button id="btn-cancel-import-modal" type="button" class="ac-btn px-4 py-2 text-xs bg-[#f1e7d5] text-[#5c4738] border-2 border-[#cbb28b]">
+          취소
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 학급 공유 방 코드 / 실시간 동기화 설정 모달 -->
+  <div id="sync-settings-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="ac-card max-w-lg w-full p-5 sm:p-6 space-y-4 relative max-h-[90vh] overflow-y-auto custom-scroll">
+      <button id="btn-close-sync-modal" type="button" class="ac-btn absolute top-4 right-4 w-9 h-9 bg-[#f5ebd6] text-[#4b382a] border-2 border-[#d5bc94] flex items-center justify-center text-sm">
+        ✕
+      </button>
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#ede9fe] text-[#5b21b6]">CLASS SYNC & SHARING</span>
+        <h3 class="text-xl font-extrabold text-[#3b2f2f] mt-1">학급 공유 및 동기화 설정</h3>
+        <p class="text-xs text-[#78614e] mt-1 leading-relaxed">
+          단일 HTML 파일은 서버 없이도 같은 기기·탭끼리는 즉시 동기화되고, 별도 기기 간에는 <strong>저장 파일(.json) 합치기</strong> 또는 <strong>학급 동기화 엔드포인트</strong>로 공유할 수 있어요.
+        </p>
+      </div>
+
+      <form id="sync-settings-form" class="space-y-3">
         <div>
-          <label for="new-room-artist" class="block text-xs font-extrabold text-[#5c4738] mb-1">작가 이름</label>
-          <input id="new-room-artist" type="text" required maxlength="16" placeholder="예: 김하늘" class="w-full px-3.5 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-sm font-bold" />
+          <label for="input-class-code" class="block text-xs font-extrabold text-[#5c4738] mb-1">학급 방 코드</label>
+          <input
+            id="input-class-code"
+            type="text"
+            maxlength="32"
+            placeholder="예: 5-2-ART-2026"
+            class="w-full px-3.5 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-xs sm:text-sm font-bold"
+          />
         </div>
+
         <div>
-          <label for="new-room-title" class="block text-xs font-extrabold text-[#5c4738] mb-1">전시장 이름</label>
-          <input id="new-room-title" type="text" required maxlength="26" placeholder="예: 하늘빛 구름 갤러리" class="w-full px-3.5 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-sm font-bold" />
+          <label for="input-sync-endpoint" class="block text-xs font-extrabold text-[#5c4738] mb-1">
+            선택형 동기화 서버 URL (선택 사항 · GET/POST JSON 지원 엔드포인트)
+          </label>
+          <input
+            id="input-sync-endpoint"
+            type="url"
+            placeholder="비워두면 로컬 저장 + 탭 간 실시간 동기화만 사용합니다"
+            class="w-full px-3.5 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-xs sm:text-sm"
+          />
+          <p class="text-[11px] text-[#78614e] mt-1">
+            학교/교사가 연결한 JSON 동기화 주소가 있다면 ?room=학급코드 형태로 불러오기·내보내기를 시도하며, 없거나 오프라인일 때는 안전하게 로컬 모드로 동작합니다.
+          </p>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label for="new-room-floor" class="block text-xs font-extrabold text-[#5c4738] mb-1">층 선택</label>
-            <select id="new-room-floor" class="w-full px-3 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-sm font-bold">
-              <option value="1층">1층</option>
-              <option value="2층">2층</option>
-              <option value="3층">3층</option>
-              <option value="4층">4층</option>
-              <option value="5층">5층</option>
-            </select>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#efe2ca]">
+          <div class="flex items-center gap-2">
+            <button id="btn-sync-pull-now" type="button" class="ac-btn px-3 py-2 text-xs bg-[#e0f2fe] text-[#075985] border-2 border-[#38bdf8]">
+              🔄 지금 서버에서 가져오기
+            </button>
+            <button id="btn-sync-push-now" type="button" class="ac-btn px-3 py-2 text-xs bg-[#e9f5db] text-[#1b4332] border-2 border-[#52b788]">
+              ☁️ 지금 서버로 보내기
+            </button>
           </div>
-          <div>
-            <label for="new-room-wall" class="block text-xs font-extrabold text-[#5c4738] mb-1">벽지 무드</label>
-            <select id="new-room-wall" class="w-full px-3 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-sm font-bold">
-              <option value="cream">따뜻한 크림벽</option>
-              <option value="mint">산뜻한 민트벽</option>
-              <option value="peach">포근한 피치벽</option>
-              <option value="sky">맑은 하늘벽</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label for="new-room-motto" class="block text-xs font-extrabold text-[#5c4738] mb-1">전시장 소개 한마디</label>
-          <input id="new-room-motto" type="text" maxlength="50" placeholder="예: 마음속 풍경을 그림으로 담았어요!" class="w-full px-3.5 py-2 rounded-xl bg-[#faf3e3] border-2 border-[#d8be94] text-xs sm:text-sm" />
-        </div>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" id="btn-cancel-new-room" class="ac-btn px-4 py-2 text-xs sm:text-sm bg-[#f1e7d5] text-[#5c4738] border-2 border-[#cbb28b]">
-            취소
-          </button>
-          <button type="submit" class="ac-btn px-5 py-2 text-xs sm:text-sm bg-[#52b788] text-white border-2 border-[#2d6a4f]">
-            전시장 열기 🎉
+          <button type="submit" class="ac-btn px-4 py-2 text-xs sm:text-sm bg-[#5b21b6] text-white border-2 border-[#4c1d95]">
+            설정 저장
           </button>
         </div>
       </form>
@@ -800,58 +869,8 @@
 
   <script>
     const STORAGE_KEY = 'ac_art_building_studio_v2';
-
-    const FRAME_META = {
-      wood: { label: '원목 액자', cssClass: 'frame-wood' },
-      gold: { label: '골드 클래식', cssClass: 'frame-gold' },
-      white: { label: '화이트 모던', cssClass: 'frame-white' },
-      pastel: { label: '파스텔 동숲풍', cssClass: 'frame-pastel' },
-      black: { label: '블랙 갤러리', cssClass: 'frame-black' }
-    };
-
-    const WALL_THEMES = {
-      cream: {
-        wallBg: 'linear-gradient(180deg, #f7ecd6 0%, #efe0c2 68%, #d4a373 68%, #bc8a5f 100%)',
-        border: '#c9ad82'
-      },
-      mint: {
-        wallBg: 'linear-gradient(180deg, #e6f7ef 0%, #ccefe0 68%, #d4a373 68%, #bc8a5f 100%)',
-        border: '#8ec5ab'
-      },
-      peach: {
-        wallBg: 'linear-gradient(180deg, #fff0e6 0%, #ffe0cc 68%, #d4a373 68%, #bc8a5f 100%)',
-        border: '#e5b393'
-      },
-      sky: {
-        wallBg: 'linear-gradient(180deg, #e8f4fd 0%, #cde7fb 68%, #d4a373 68%, #bc8a5f 100%)',
-        border: '#99c4e6'
-      }
-    };
-
-    const SLOT_LABELS = ['왼쪽 벽', '중앙 메인 벽', '오른쪽 벽'];
-    const FLOOR_ORDER = ['1층', '2층', '3층', '4층', '5층'];
-
-    function createEmptyCanvasPlaceholderDataUrl() {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-          <rect width="400" height="400" fill="#f5ebd6"/>
-          <rect x="32" y="32" width="336" height="336" rx="20" fill="none" stroke="#cbb28b" stroke-width="4" stroke-dasharray="10 8"/>
-          <text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="20" fill="#8c6d4f">NO IMAGE</text>
-        </svg>
-      `.trim();
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-    function createDefaultCharacter() {
-      return {
-        faceShape: 'chubby',
-        skinColor: '#ffe0bd',
-        hairStyle: 'sprout',
-        hairColor: '#6f4e37',
-        eyeStyle: 'dot',
-        noseStyle: 'button',
-        mouthStyle: 'cat',
-        outfitStyle: 'knit_mint',
+    const CHANNEL_BASE_NAME = 'ac_art_building_channel_v2';
+    const INSTANCE_ID = 'inst-' + Math.random().toString(36).slice(2, 10);
         accessory: 'none',
         bgTheme: 'meadow'
       };
@@ -866,6 +885,12 @@
         selectedSlotIndex: 1,
         selectedFrameStyle: 'wood',
         draftArtworkUrl: '',
+        activeViewerName: '',
+        syncConfig: {
+          classCode: '',
+          endpointUrl: '',
+          lastSyncedAt: ''
+        },
         rooms: []
       };
     }
@@ -874,15 +899,9 @@
     let cameraStream = null;
     let modalSlotIndex = null;
     let selectedMood = '✨ 반짝반짝 감동';
-
-    function normalizeRoom(r, index = 0) {
-      return {
-        id: r.id || `room-${Date.now()}-${index}`,
-        floor: FLOOR_ORDER.includes(r.floor) ? r.floor : '1층',
-        roomNumber: r.roomNumber || `${101 + index * 10}호`,
-        artistName: r.artistName || '작가',
-        roomTitle: r.roomTitle || '나의 전시장',
-        wallTheme: WALL_THEMES[r.wallTheme] ? r.wallTheme : 'cream',
+    let pendingImportData = null;
+    let broadcastChannel = null;
+    let isApplyingRemoteSync = false;
         motto: r.motto || '',
         teacherMemo: typeof r.teacherMemo === 'string' ? r.teacherMemo : '',
         character: { ...createDefaultCharacter(), ...(r.character || {}) },
@@ -907,15 +926,90 @@
           : (rooms[0] ? rooms[0].id : null);
 
         return {
-          ...createInitialState(),
-          ...parsed,
-          rooms,
-          currentRoomId: validCurrentId,
-          overviewOpen: rooms.length === 0 ? true : Boolean(parsed.overviewOpen)
-        };
+        ...createInitialState(),
+        ...parsed,
+        activeViewerName: typeof parsed.activeViewerName === 'string' ? parsed.activeViewerName : '',
+        syncConfig: {
+          ...createInitialState().syncConfig,
+          ...(parsed.syncConfig || {})
+        },
+        rooms,
+        currentRoomId: validCurrentId,
+        overviewOpen: rooms.length === 0 ? true : Boolean(parsed.overviewOpen)
+      };
+    }
+
+    function initBroadcastChannel() {
+      if (typeof BroadcastChannel === 'undefined') return;
+      if (broadcastChannel) {
+        broadcastChannel.close();
+        broadcastChannel = null;
+      }
+      const codeSuffix = (state.syncConfig && state.syncConfig.classCode)
+        ? '_' + encodeURIComponent(state.syncConfig.classCode.trim())
+        : '';
+      broadcastChannel = new BroadcastChannel(`${CHANNEL_BASE_NAME}${codeSuffix}`);
+      broadcastChannel.onmessage = (event) => {
+        const msg = event.data;
+        if (!msg || msg.senderId === INSTANCE_ID || !msg.payload) return;
+        applyIncomingSharedSnapshot(msg.payload, 'merge', '다른 탭/창에서 올린 친구의 새 내용이 반영되었어요! ✨');
+      };
+    }
+
+    function broadcastSnapshot() {
+      if (isApplyingRemoteSync) return;
+      const snapshot = buildExportPayload();
+      if (broadcastChannel) {
+        try {
+          broadcastChannel.postMessage({
+            senderId: INSTANCE_ID,
+            sentAt: Date.now(),
+            payload: snapshot
+          });
+        } catch (err) {
+          console.warn('BroadcastChannel 전송 실패:', err);
+        }
+      }
+      if (state.syncConfig && state.syncConfig.endpointUrl && state.syncConfig.endpointUrl.trim()) {
+        pushSnapshotToEndpoint(snapshot, true);
+      }
+    }
+
+    function saveState(options = {}) {
+      const { skipBroadcast = false } = options;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (err) {
-        console.error('상태 불러오기 오류:', err);
-        return createInitialState();
+        console.error('상태 저장 오류:', err);
+        showToast('브라우저 저장 공간이 부족해요. 더 작은 이미지나 JSON 파일 백업을 활용해주세요!', 'warn');
+      }
+      if (!skipBroadcast && !isApplyingRemoteSync) {
+        broadcastSnapshot();
+      }
+    }
+
+    function updateSyncStatusBadge(statusText, tone = 'local') {
+      const badge = document.getElementById('sync-status-badge');
+      if (!badge) return;
+      if (tone === 'online') {
+        badge.className = 'px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-[#d8f3dc] text-[#1b4332] border-2 border-[#52b788]';
+      } else if (tone === 'warn') {
+        badge.className = 'px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-[#fef3c7] text-[#92400e] border-2 border-[#f59e0b]';
+      } else {
+        badge.className = 'px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-[#f3e7d3] text-[#5c4738] border-2 border-[#d8be94]';
+      }
+      badge.textContent = statusText;
+    }
+
+    function refreshSyncStatusIndicator() {
+      const hasEndpoint = Boolean(state.syncConfig && state.syncConfig.endpointUrl && state.syncConfig.endpointUrl.trim());
+      const code = state.syncConfig && state.syncConfig.classCode ? state.syncConfig.classCode.trim() : '';
+      if (hasEndpoint) {
+        updateSyncStatusBadge(`🌐 학급 동기화(${code || '연결됨'})`, 'online');
+      } else if (code) {
+        updateSyncStatusBadge(`📡 학급 코드(${code}) · 로컬+탭 동기화`, 'local');
+      } else {
+        updateSyncStatusBadge('💾 로컬 저장 · 탭 실시간 공유', 'local');
       }
     }
 
@@ -1125,6 +1219,7 @@
     }
 
     function renderAll() {
+      renderViewerBar();
       renderBuildingNav();
       renderBuildingOverview();
       renderCurrentRoom();
@@ -1133,6 +1228,7 @@
       renderCharCustomizer();
       renderArtStudio();
       renderBuildingDirectory();
+      refreshSyncStatusIndicator();
 
       const overviewSection = document.getElementById('building-overview-section');
       const mainWorkspace = document.getElementById('main-workspace');
@@ -1142,495 +1238,41 @@
       mainWorkspace.classList.toggle('hidden', showOverview);
     }
 
-    function renderBuildingOverview() {
-      const floorsContainer = document.getElementById('building-overview-floors');
-      floorsContainer.innerHTML = '';
+    function renderViewerBar() {
+      const selectEl = document.getElementById('select-active-viewer');
+      const inputEl = document.getElementById('input-active-viewer');
+      if (!selectEl || !inputEl) return;
 
-      if (state.rooms.length === 0) {
-        floorsContainer.innerHTML = `
-          <div class="text-center py-12 px-4 rounded-3xl bg-[#faf3e3] border-2 border-dashed border-[#dcc6a1] space-y-3">
-            <div class="text-4xl">🏛️</div>
-            <h3 class="text-lg font-extrabold text-[#3b2f2f]">등록된 작가와 작품이 아직 없어요</h3>
-            <p class="text-xs sm:text-sm text-[#78614e] max-w-md mx-auto">
-              샘플 데이터 없이 빈 상태에서 시작합니다. <strong>➕ 새 작가 등록</strong>을 눌러 나만의 전시관을 만들고 그림을 걸어보세요!
-            </p>
-            <button type="button" id="btn-empty-create-room" class="ac-btn px-5 py-2.5 text-sm bg-[#ffd166] text-[#4a3200] border-2 border-[#d49b1a]">
-              ➕ 새 작가 등록
-            </button>
-          </div>
-        `;
-        const emptyBtn = document.getElementById('btn-empty-create-room');
-        if (emptyBtn) {
-          emptyBtn.addEventListener('click', () => {
-            document.getElementById('new-room-modal').classList.remove('hidden');
-            document.getElementById('new-room-modal').classList.add('flex');
-          });
-        }
-        return;
-      }
-
-      const grouped = new Map();
-      FLOOR_ORDER.forEach((f) => grouped.set(f, []));
-      state.rooms.forEach((room) => {
-        const key = FLOOR_ORDER.includes(room.floor) ? room.floor : '1층';
-        grouped.get(key).push(room);
-      });
-
-      grouped.forEach((roomsInFloor, floorLabel) => {
-        if (roomsInFloor.length === 0) return;
-
-        const floorBlock = document.createElement('div');
-        floorBlock.className = 'rounded-3xl bg-[#faf3e3] border-2 border-[#e6d5b8] p-4 sm:p-5';
-
-        const floorHeader = document.createElement('div');
-        floorHeader.className = 'flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-[#eadbc0]';
-        floorHeader.innerHTML = `
-          <div class="flex items-center gap-2">
-            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-[#2d6a4f] text-white">${floorLabel}</span>
-            <span class="text-xs sm:text-sm font-bold text-[#6d5949]">총 ${roomsInFloor.length}개 전시장</span>
-          </div>
-        `;
-        floorBlock.appendChild(floorHeader);
-
-        const grid = document.createElement('div');
-        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
-
-        roomsInFloor.forEach((room) => {
-          const artCount = room.slots.filter(Boolean).length;
-          const gbCount = room.guestbook.length;
-          const isSelected = room.id === state.currentRoomId;
-
-          const card = document.createElement('div');
-          card.className = `rounded-2xl bg-[#fffdf9] border-3 p-4 flex flex-col justify-between gap-3 transition cursor-pointer hover:-translate-y-1 ${
-            isSelected ? 'border-[#52b788] ring-2 ring-[#74c69d]' : 'border-[#dec7a4]'
-          }`;
-          card.innerHTML = `
-            <div class="flex items-start gap-3">
-              <div class="w-16 h-16 rounded-2xl overflow-hidden border-2 border-[#d8be94] shrink-0 bg-[#f3e7d3]">
-                ${renderAnimalCrossingSVG(room.character)}
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#fef3c7] text-[#92400e]">
-                    ${room.floor} · ${room.roomNumber}
-                  </span>
-                  <span class="text-xs font-extrabold text-[#2d6a4f] truncate">작가: ${escapeHtml(room.artistName)}</span>
-                </div>
-                <h4 class="text-base font-extrabold text-[#3b2f2f] mt-1 truncate">${escapeHtml(room.roomTitle)}</h4>
-                <p class="text-xs text-[#78614e] line-clamp-2 mt-0.5">${escapeHtml(room.motto || '작가님의 전시 공간입니다.')}</p>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[#efe2ca] text-xs">
-              <div class="flex items-center gap-1.5 font-bold text-[#5c4738]">
-                <span class="px-2 py-0.5 rounded-full bg-[#e9f5db] text-[#2d6a4f]">🖼️ 작품 ${artCount}/3</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#fff3cd] text-[#7c5800]">📒 방명록 ${gbCount}</span>
-              </div>
-              <span class="font-extrabold text-[#2d6a4f]">구경가기 →</span>
-            </div>
-          `;
-
-          card.addEventListener('click', () => {
-            state.currentRoomId = room.id;
-            state.overviewOpen = false;
-            state.selectedSlotIndex = 1;
-            state.draftArtworkUrl = '';
-            document.getElementById('input-art-title').dataset.boundSlot = '';
-            saveState();
-            renderAll();
-            showToast(`${room.floor} ${room.roomNumber} · ${room.artistName} 작가의 전시장에 입장했어요!`);
-          });
-
-          grid.appendChild(card);
-        });
-
-        floorBlock.appendChild(grid);
-        floorsContainer.appendChild(floorBlock);
-      });
-    }
-
-    function renderBuildingNav() {
-      const nav = document.getElementById('building-nav');
-      nav.innerHTML = '';
-
-      const overviewBtn = document.createElement('button');
-      overviewBtn.type = 'button';
-      overviewBtn.className = `ac-btn shrink-0 px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5 border-2 ${
-        state.overviewOpen || state.rooms.length === 0
-          ? 'bg-[#2d6a4f] text-white border-[#1b4332]'
-          : 'bg-[#e9f5db] text-[#1b4332] border-[#74c69d]'
-      }`;
-      overviewBtn.textContent = `🏢 건물 전체 보기 (${state.rooms.length}개 전시장)`;
-      overviewBtn.addEventListener('click', () => {
-        state.overviewOpen = true;
-        saveState();
-        renderAll();
-      });
-      nav.appendChild(overviewBtn);
-
-      state.rooms.forEach((room) => {
-        const isActive = !state.overviewOpen && room.id === state.currentRoomId;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `ac-btn shrink-0 px-3.5 py-2 text-xs sm:text-sm flex items-center gap-2 border-2 ${
-          isActive
-            ? 'bg-[#2d6a4f] text-white border-[#1b4332]'
-            : 'bg-[#fffdf9] text-[#4b382a] border-[#d8be94]'
-        }`;
-        btn.innerHTML = `
-          <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-            isActive ? 'bg-[#74c69d] text-[#1b4332]' : 'bg-[#f3e7d3] text-[#78614e]'
-          }">${room.floor}·${room.roomNumber}</span>
-          <span>${escapeHtml(room.artistName)}</span>
-          <span class="hidden sm:inline opacity-80">(${escapeHtml(room.roomTitle)})</span>
-        `;
-        btn.addEventListener('click', () => {
-          state.currentRoomId = room.id;
-          state.overviewOpen = false;
-          stopCamera();
-          saveState();
-          renderAll();
-          showToast(`${room.floor} ${room.roomNumber} ${room.artistName} 작가의 전시장에 입장했어요!`);
-        });
-        nav.appendChild(btn);
-      });
-    }
-
-    function renderCurrentRoom() {
-      const room = getCurrentRoom();
-      if (!room) return;
-
-      const wallEl = document.getElementById('room-gallery-wall');
-      const theme = WALL_THEMES[room.wallTheme] || WALL_THEMES.cream;
-      wallEl.style.background = theme.wallBg;
-      wallEl.style.borderColor = theme.border;
-
-      const charSvg = renderAnimalCrossingSVG(room.character);
-
-      document.getElementById('room-header-avatar').innerHTML = charSvg;
-      document.getElementById('room-floor-badge').textContent = `${room.floor} · ${room.roomNumber}`;
-      document.getElementById('room-owner-badge').textContent = `작가: ${room.artistName}`;
-      document.getElementById('room-title-display').textContent = room.roomTitle;
-      document.getElementById('room-motto-display').textContent = room.motto || '작가님의 특별한 전시 공간입니다.';
-
-      document.getElementById('room-floor-character').innerHTML = charSvg;
-      document.getElementById('floor-char-name').textContent = `${room.artistName} 작가`;
-      document.getElementById('floor-char-bubble').textContent = `"${room.roomTitle}에 와 주셔서 반가워요!"`;
-
-      const slotsGrid = document.getElementById('gallery-slots-grid');
-      slotsGrid.innerHTML = '';
-
-      const fallbackImg = createEmptyCanvasPlaceholderDataUrl();
-
-      room.slots.forEach((art, idx) => {
-        const isCenter = idx === 1;
-        const colWrap = document.createElement('div');
-        colWrap.className = `relative flex flex-col items-center ${isCenter ? 'sm:-translate-y-3' : ''}`;
-
-        const spot = document.createElement('div');
-        spot.className = 'spotlight-cone w-36 h-12 -mb-2 rounded-full';
-        colWrap.appendChild(spot);
-
-        if (art) {
-          const frameMeta = FRAME_META[art.frameStyle] || FRAME_META.wood;
-          const card = document.createElement('div');
-          card.className = 'w-full max-w-[230px] flex flex-col items-center group cursor-pointer';
-          card.innerHTML = `
-            <div class="${frameMeta.cssClass} w-full transition-transform duration-200 group-hover:scale-[1.03]">
-              <div class="bg-[#fffdf9] p-1.5 rounded">
-                <img
-                  src="${art.imageUrl}"
-                  alt="${escapeHtml(art.title)}"
-                  onerror="this.src='${fallbackImg}'"
-                  class="w-full aspect-square object-cover rounded-[4px]"
-                />
-              </div>
-            </div>
-            <div class="w-[94%] -mt-1 bg-[#fffdf9] border-2 border-[#d4b483] rounded-2xl px-3 py-2 shadow-md text-center">
-              <div class="text-[10px] font-bold text-[#8c5d32] mb-0.5">${SLOT_LABELS[idx]} · ${frameMeta.label}</div>
-              <div class="text-xs sm:text-sm font-extrabold text-[#3b2f2f] line-clamp-1">${escapeHtml(art.title)}</div>
-              <p class="text-[11px] text-[#6d5949] line-clamp-2 mt-0.5 leading-snug">${escapeHtml(art.description)}</p>
-            </div>
-          `;
-          card.addEventListener('click', () => openArtDetailModal(idx));
-          colWrap.appendChild(card);
-        } else {
-          const emptyBox = document.createElement('div');
-          emptyBox.className =
-            'w-full max-w-[220px] aspect-square rounded-2xl border-3 border-dashed border-[#9c6b3d]/60 bg-[#fffdf9]/55 flex flex-col items-center justify-center p-4 text-center cursor-pointer hover:bg-[#fffdf9]/85 transition';
-          emptyBox.innerHTML = `
-            <span class="text-2xl mb-1.5 opacity-80">🖼️</span>
-            <span class="text-xs font-extrabold text-[#6b4f35]">${SLOT_LABELS[idx]} (빈 벽면)</span>
-            <span class="text-[11px] text-[#8a6d52] mt-1">여기를 눌러 이 벽면에<br/>작품 설치하기</span>
-          `;
-          emptyBox.addEventListener('click', () => {
-            state.selectedSlotIndex = idx;
-            state.activeStudioTab = 'art';
-            saveState();
-            renderAll();
-            document.getElementById('tab-art-studio').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          });
-          colWrap.appendChild(emptyBox);
-        }
-
-        slotsGrid.appendChild(colWrap);
-      });
-    }
-
-    function renderGuestbook() {
-      const room = getCurrentRoom();
-      const listEl = document.getElementById('guestbook-list');
-      const countEl = document.getElementById('guestbook-count');
-      const selectEl = document.getElementById('gb-visitor-select');
-
-      const prevSelected = selectEl.value;
-      selectEl.innerHTML = '<option value="">직접 입력하기</option>';
+      const currentName = state.activeViewerName || '';
+      selectEl.innerHTML = '<option value="">직접 입력 / 미선택</option>';
       state.rooms.forEach((r) => {
         const opt = document.createElement('option');
         opt.value = r.artistName;
         opt.textContent = `${r.artistName} (${r.floor} ${r.roomNumber})`;
         selectEl.appendChild(opt);
       });
-      if ([...selectEl.options].some((o) => o.value === prevSelected)) {
-        selectEl.value = prevSelected;
-      }
 
-      if (!room) {
-        countEl.textContent = '0개';
-        listEl.innerHTML = '';
-        return;
-      }
-
-      countEl.textContent = `${room.guestbook.length}개`;
-      const fallbackChar = room.character || createDefaultCharacter();
-
-      if (room.guestbook.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-8 bg-[#faf3e3] rounded-2xl border-2 border-dashed border-[#dcc6a1] text-xs sm:text-sm text-[#7a6350]">
-            아직 남겨진 방명록이 없어요. 첫 번째 감상평을 남겨보세요!
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = '';
-      room.guestbook.forEach((entry) => {
-        const matchedVisitorRoom = state.rooms.find((r) => r.artistName === entry.author);
-        const avatarChar = matchedVisitorRoom
-          ? matchedVisitorRoom.character
-          : (entry.character || fallbackChar);
-        const item = document.createElement('div');
-        item.className = 'p-3.5 rounded-2xl bg-[#fffdf9] border-2 border-[#eadbc0] flex items-start gap-3';
-        item.innerHTML = `
-          <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#dcc6a1] shrink-0 bg-[#f3e7d3]">
-            ${renderAnimalCrossingSVG(avatarChar)}
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-extrabold text-sm text-[#3b2f2f]">${escapeHtml(entry.author)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#fef3c7] text-[#92400e]">
-                  ${escapeHtml(entry.mood || '✨ 반짝반짝 감동')}
-                </span>
-              </div>
-              <span class="text-[11px] text-[#9c846e]">${escapeHtml(entry.createdAt)}</span>
-            </div>
-            <p class="text-xs sm:text-sm text-[#4a3b30] mt-1.5 whitespace-pre-line break-words">${escapeHtml(entry.message)}</p>
-          </div>
-        `;
-        listEl.appendChild(item);
-      });
-    }
-
-    function renderTeacherMemo() {
-      const room = getCurrentRoom();
-      const memoEl = document.getElementById('input-teacher-memo');
-      memoEl.value = room ? (room.teacherMemo || '') : '';
-      memoEl.disabled = !room;
-    }
-
-    function renderCharCustomizer() {
-      const room = getCurrentRoom();
-      const char = room ? room.character : createDefaultCharacter();
-
-      const isCharTab = state.activeStudioTab === 'char';
-      document.getElementById('tab-char-studio').className = `py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition ${
-        isCharTab ? 'bg-[#52b788] text-white shadow-sm' : 'text-[#5c4738] hover:bg-white/60'
-      }`;
-      document.getElementById('tab-art-studio').className = `py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition ${
-        !isCharTab ? 'bg-[#52b788] text-white shadow-sm' : 'text-[#5c4738] hover:bg-white/60'
-      }`;
-      document.getElementById('panel-char-studio').classList.toggle('hidden', !isCharTab);
-      document.getElementById('panel-art-studio').classList.toggle('hidden', isCharTab);
-
-      document.getElementById('char-preview-box').innerHTML = renderAnimalCrossingSVG(char);
-      document.getElementById('input-artist-name').value = room ? room.artistName : '';
-      document.getElementById('input-room-title').value = room ? room.roomTitle : '';
-      document.getElementById('select-room-floor').value = room ? room.floor : '1층';
-      document.getElementById('select-wall-theme').value = room ? room.wallTheme : 'cream';
-      document.getElementById('input-room-motto').value = room ? room.motto : '';
-
-      document.querySelectorAll('[data-part]').forEach((group) => {
-        const partKey = group.getAttribute('data-part');
-        const currentVal = char[partKey];
-        group.querySelectorAll('.part-btn').forEach((btn) => {
-          const val = btn.getAttribute('data-val');
-          const selected = String(val) === String(currentVal);
-          if (btn.classList.contains('w-7')) {
-            btn.classList.toggle('ring-3', selected);
-            btn.classList.toggle('ring-[#2d6a4f]', selected);
-            btn.classList.toggle('border-[#2b2118]', selected);
-            btn.classList.toggle('border-black/20', !selected);
-          } else {
-            btn.classList.toggle('bg-[#2d6a4f]', selected);
-            btn.classList.toggle('text-white', selected);
-            btn.classList.toggle('border-[#1b4332]', selected);
-            btn.classList.toggle('bg-[#f9f3e6]', !selected);
-            btn.classList.toggle('text-[#4b382a]', !selected);
-            btn.classList.toggle('border-[#dcc6a1]', !selected);
-          }
-        });
-      });
-    }
-
-    function renderArtStudio() {
-      const room = getCurrentRoom();
-      const slotIdx = state.selectedSlotIndex;
-      const existingArt = room ? room.slots[slotIdx] : null;
-
-      document.getElementById('studio-target-room-name').textContent = room
-        ? `${room.floor} ${room.roomNumber} · ${room.roomTitle} (${room.artistName})`
-        : '전시장을 먼저 등록해주세요';
-
-      document.querySelectorAll('.slot-choice-btn').forEach((btn) => {
-        const idx = Number(btn.getAttribute('data-slot'));
-        const active = idx === slotIdx;
-        const hasArt = Boolean(room && room.slots[idx]);
-        btn.className = `slot-choice-btn py-2 px-2 rounded-xl border-2 text-xs font-extrabold transition ${
-          active
-            ? 'bg-[#2d6a4f] text-white border-[#1b4332]'
-            : 'bg-white text-[#4b382a] border-[#dcc6a1] hover:bg-[#faf3e3]'
-        }`;
-        btn.innerHTML = `${SLOT_LABELS[idx]}<div class="text-[10px] opacity-80">${hasArt ? '작품 있음' : '비어있음'}</div>`;
-      });
-
-      document.querySelectorAll('.frame-choice-btn').forEach((btn) => {
-        const frameKey = btn.getAttribute('data-frame');
-        const active = frameKey === state.selectedFrameStyle;
-        btn.classList.toggle('border-[#2d6a4f]', active);
-        btn.classList.toggle('bg-[#e9f5db]', active);
-        btn.classList.toggle('ring-2', active);
-        btn.classList.toggle('ring-[#52b788]', active);
-        btn.classList.toggle('border-[#dcc6a1]', !active);
-        btn.classList.toggle('bg-white', !active);
-        btn.classList.toggle('ring-2', false);
-      });
-
-      const previewImg = document.getElementById('art-draft-preview');
-      const placeholderEl = document.getElementById('art-draft-placeholder');
-      const statusEl = document.getElementById('art-image-status');
-      const activePreviewUrl = state.draftArtworkUrl || (existingArt ? existingArt.imageUrl : '');
-
-      if (activePreviewUrl) {
-        previewImg.src = activePreviewUrl;
-        previewImg.classList.remove('hidden');
-        placeholderEl.classList.add('hidden');
-        statusEl.textContent = state.draftArtworkUrl
-          ? '새 그림이 준비되었습니다! "벽면에 설치하기"를 누르면 걸립니다.'
-          : '현재 벽면에 걸린 그림이 표시되고 있습니다.';
+      if ([...selectEl.options].some((o) => o.value === currentName)) {
+        selectEl.value = currentName;
       } else {
-        previewImg.src = '';
-        previewImg.classList.add('hidden');
-        placeholderEl.classList.remove('hidden');
-        statusEl.textContent = '그림 파일을 선택하거나 카메라로 촬영해주세요.';
+        selectEl.value = '';
       }
 
-      const titleInput = document.getElementById('input-art-title');
-      const descInput = document.getElementById('input-art-desc');
-      if (titleInput.dataset.boundSlot !== String(slotIdx)) {
-        titleInput.value = existingArt ? existingArt.title : '';
-        descInput.value = existingArt ? existingArt.description : '';
-        if (existingArt && existingArt.frameStyle) {
-          state.selectedFrameStyle = existingArt.frameStyle;
-        }
-        titleInput.dataset.boundSlot = String(slotIdx);
-      }
-    }
-
-    function renderBuildingDirectory() {
-      const container = document.getElementById('building-directory-list');
-      container.innerHTML = '';
-
-      if (state.rooms.length === 0) {
-        container.innerHTML = `
-          <div class="text-xs text-[#7a6350] bg-[#faf3e3] p-3 rounded-2xl border border-dashed border-[#dcc6a1] text-center">
-            등록된 전시장이 없습니다. "➕ 새 작가 등록"으로 첫 전시관을 열어보세요.
-          </div>
-        `;
-        return;
+      if (document.activeElement !== inputEl) {
+        inputEl.value = currentName;
       }
 
-      state.rooms.forEach((room) => {
-        const artCount = room.slots.filter(Boolean).length;
-        const isCurrent = !state.overviewOpen && room.id === state.currentRoomId;
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = `w-full p-2.5 rounded-2xl border-2 flex items-center justify-between gap-2 text-left transition ${
-          isCurrent
-            ? 'bg-[#e9f5db] border-[#52b788]'
-            : 'bg-[#fffdf9] border-[#eadbc0] hover:bg-[#faf3e3]'
-        }`;
-        row.innerHTML = `
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl overflow-hidden border border-[#d8be94] shrink-0">
-              ${renderAnimalCrossingSVG(room.character)}
-            </div>
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-[#2d6a4f]">${room.floor} ${room.roomNumber} · ${escapeHtml(room.artistName)}</div>
-              <div class="text-xs font-bold text-[#3b2f2f] truncate">${escapeHtml(room.roomTitle)}</div>
-            </div>
-          </div>
-          <div class="text-[11px] font-bold px-2 py-1 rounded-full bg-[#f3e7d3] text-[#5c4738] shrink-0">
-            작품 ${artCount}/3 · 방명록 ${room.guestbook.length}
-          </div>
-        `;
-        row.addEventListener('click', () => {
-          state.currentRoomId = room.id;
-          state.overviewOpen = false;
-          saveState();
-          renderAll();
-        });
-        container.appendChild(row);
-      });
-    }
-
-    function openNewRoomModal() {
-      const modal = document.getElementById('new-room-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeNewRoomModal() {
-      const modal = document.getElementById('new-room-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function ensureRoomExistsOrPrompt() {
-      const room = getCurrentRoom();
-      if (!room) {
-        showToast('먼저 "➕ 새 작가 등록"으로 전시장을 만들어주세요!', 'warn');
-        openNewRoomModal();
-        return null;
+      const gbAuthorInput = document.getElementById('gb-author');
+      if (gbAuthorInput && currentName && !gbAuthorInput.value.trim() && document.activeElement !== gbAuthorInput) {
+        gbAuthorInput.value = currentName;
       }
-      return room;
     }
-
-    function exportAllDataAsJson() {
-      const payload = {
+    function buildExportPayload() {
+      return {
         appName: '우리 반 아트 빌딩',
         version: 2,
         exportedAt: new Date().toISOString(),
+        classCode: (state.syncConfig && state.syncConfig.classCode) || '',
         currentRoomId: state.currentRoomId,
         rooms: state.rooms.map((room) => ({
           id: room.id,
@@ -1658,7 +1300,10 @@
           guestbook: room.guestbook
         }))
       };
+    }
 
+    function exportAllDataAsJson() {
+      const payload = buildExportPayload();
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1672,59 +1317,138 @@
       showToast('전체 데이터(.json) 파일이 다운로드되었어요! ⬇️');
     }
 
+    function parseRoomsFromSnapshot(parsed) {
+      const rawRooms = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed && parsed.rooms)
+        ? parsed.rooms
+        : null;
+
+      if (!rawRooms) return null;
+
+      return rawRooms.map((r, idx) => {
+        const slotsFromArtworks = Array.isArray(r.artworks)
+          ? [0, 1, 2].map((sIdx) => {
+              const found = r.artworks.find((item) => item && Number(item.slotIndex) === sIdx);
+              if (!found) return null;
+              return {
+                title: found.title || '',
+                description: found.description || '',
+                frameStyle: found.frameStyle || 'wood',
+                imageUrl: found.imageUrl || ''
+              };
+            })
+          : null;
+
+        return normalizeRoom(
+          {
+            ...r,
+            slots: r.slots || slotsFromArtworks || [null, null, null]
+          },
+          idx
+        );
+      });
+    }
+
+    function mergeRoomsCollection(existingRooms, incomingRooms) {
+      const mergedMap = new Map();
+      existingRooms.forEach((rm) => {
+        mergedMap.set(rm.id, normalizeRoom(JSON.parse(JSON.stringify(rm))));
+      });
+
+      incomingRooms.forEach((inc) => {
+        const normInc = normalizeRoom(JSON.parse(JSON.stringify(inc)));
+        const existing = mergedMap.get(normInc.id);
+        if (!existing) {
+          mergedMap.set(normInc.id, normInc);
+          return;
+        }
+
+        const combinedSlots = [0, 1, 2].map((idx) => {
+          return normInc.slots[idx] || existing.slots[idx] || null;
+        });
+
+        const gbMap = new Map();
+        existing.guestbook.forEach((g) => {
+          const key = g.id || `${g.author}|${g.createdAt}|${g.message}`;
+          gbMap.set(key, g);
+        });
+        normInc.guestbook.forEach((g) => {
+          const key = g.id || `${g.author}|${g.createdAt}|${g.message}`;
+          gbMap.set(key, g);
+        });
+        const mergedGuestbook = Array.from(gbMap.values());
+
+        mergedMap.set(normInc.id, {
+          ...existing,
+          ...normInc,
+          character: { ...existing.character, ...normInc.character },
+          slots: combinedSlots,
+          guestbook: mergedGuestbook,
+          teacherMemo: normInc.teacherMemo || existing.teacherMemo || ''
+        });
+      });
+
+      return Array.from(mergedMap.values());
+    }
+
+    function applyIncomingSharedSnapshot(parsed, mode = 'merge', toastMsg = '') {
+      const incomingRooms = parseRoomsFromSnapshot(parsed);
+      if (!incomingRooms) return false;
+
+      isApplyingRemoteSync = true;
+      try {
+        if (mode === 'overwrite') {
+          state.rooms = incomingRooms;
+          state.currentRoomId = incomingRooms.some((rm) => rm.id === parsed.currentRoomId)
+            ? parsed.currentRoomId
+            : (incomingRooms[0] ? incomingRooms[0].id : null);
+        } else {
+          state.rooms = mergeRoomsCollection(state.rooms, incomingRooms);
+          if (!state.currentRoomId && state.rooms.length > 0) {
+            state.currentRoomId = state.rooms[0].id;
+          }
+        }
+        state.overviewOpen = state.rooms.length === 0;
+        document.getElementById('input-art-title').dataset.boundSlot = '';
+        saveState({ skipBroadcast: true });
+        renderAll();
+        if (toastMsg) showToast(toastMsg);
+        return true;
+      } finally {
+        isApplyingRemoteSync = false;
+      }
+    }
+
+    function openImportModeModal(parsedData, fileName) {
+      const incomingRooms = parseRoomsFromSnapshot(parsedData);
+      if (!incomingRooms) {
+        showToast('올바른 우리 반 아트 빌딩 .json 저장 파일이 아니에요.', 'error');
+        return;
+      }
+      pendingImportData = parsedData;
+      const totalArts = incomingRooms.reduce((acc, r) => acc + r.slots.filter(Boolean).length, 0);
+      document.getElementById('import-file-summary').textContent =
+        `"${fileName}" 파일에 전시장 ${incomingRooms.length}개, 작품 ${totalArts}점이 들어있어요. 어떻게 반영할까요?`;
+      const modal = document.getElementById('import-mode-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeImportModeModal() {
+      pendingImportData = null;
+      const modal = document.getElementById('import-mode-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function importDataFromJsonFile(file) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result || '{}'));
-          const rawRooms = Array.isArray(parsed)
-            ? parsed
-            : Array.isArray(parsed.rooms)
-            ? parsed.rooms
-            : null;
-
-          if (!rawRooms) {
-            showToast('올바른 우리 반 아트 빌딩 .json 저장 파일이 아니에요.', 'error');
-            return;
-          }
-
-          const restoredRooms = rawRooms.map((r, idx) => {
-            const slotsFromArtworks = Array.isArray(r.artworks)
-              ? [0, 1, 2].map((sIdx) => {
-                  const found = r.artworks.find((item) => item && Number(item.slotIndex) === sIdx);
-                  if (!found) return null;
-                  return {
-                    title: found.title || '',
-                    description: found.description || '',
-                    frameStyle: found.frameStyle || 'wood',
-                    imageUrl: found.imageUrl || ''
-                  };
-                })
-              : null;
-
-            return normalizeRoom(
-              {
-                ...r,
-                slots: r.slots || slotsFromArtworks || [null, null, null]
-              },
-              idx
-            );
-          });
-
-          stopCamera();
-          state = {
-            ...createInitialState(),
-            rooms: restoredRooms,
-            currentRoomId: restoredRooms.some((rm) => rm.id === parsed.currentRoomId)
-              ? parsed.currentRoomId
-              : (restoredRooms[0] ? restoredRooms[0].id : null),
-            overviewOpen: restoredRooms.length === 0
-          };
-          document.getElementById('input-art-title').dataset.boundSlot = '';
-          saveState();
-          renderAll();
-          showToast(`저장된 데이터(${restoredRooms.length}개 전시장)를 불러왔어요! ⬆️`);
+          openImportModeModal(parsed, file.name);
         } catch (err) {
           console.error('JSON 불러오기 실패:', err);
           showToast('JSON 파일을 읽는 중 오류가 발생했어요.', 'error');
@@ -1733,10 +1457,199 @@
       reader.readAsText(file, 'utf-8');
     }
 
+    function buildSyncUrlWithClassCode() {
+      const base = (state.syncConfig && state.syncConfig.endpointUrl || '').trim();
+      if (!base) return '';
+      const code = (state.syncConfig && state.syncConfig.classCode || '').trim();
+      if (!code) return base;
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}room=${encodeURIComponent(code)}`;
+    }
+
+    async function pullSnapshotFromEndpoint(showFeedback = true) {
+      const url = buildSyncUrlWithClassCode();
+      if (!url) {
+        if (showFeedback) showToast('동기화 서버 URL이 비어있어요. 로컬·탭 동기화가 동작 중입니다.', 'warn');
+        return;
+      }
+      try {
+        updateSyncStatusBadge('🔄 동기화 불러오는 중...', 'local');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const applied = applyIncomingSharedSnapshot(data, 'merge', '학급 서버에서 친구들의 최신 작품·방명록을 합쳤어요! 🌐');
+        if (!applied && showFeedback) {
+          showToast('서버 응답 형식을 확인해주세요.', 'warn');
+        }
+        state.syncConfig.lastSyncedAt = new Date().toISOString();
+        saveState({ skipBroadcast: true });
+        refreshSyncStatusIndicator();
+      } catch (err) {
+        console.warn('동기화 Pull 실패 (오프라인/미설정 폴백):', err);
+        updateSyncStatusBadge('⚠️ 오프라인 폴백(로컬 저장 중)', 'warn');
+        if (showFeedback) {
+          showToast('서버에 연결할 수 없어 현재 기기의 로컬 저장 상태로 계속 진행해요.', 'warn');
+        }
+      }
+    }
+
+    async function pushSnapshotToEndpoint(snapshotPayload, silent = false) {
+      const url = buildSyncUrlWithClassCode();
+      if (!url) return;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(snapshotPayload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.syncConfig.lastSyncedAt = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+        refreshSyncStatusIndicator();
+        if (!silent) {
+          showToast('학급 동기화 서버로 최신 전시관 데이터를 보냈어요! ☁️');
+        }
+      } catch (err) {
+        console.warn('동기화 Push 실패 (로컬 저장 유지):', err);
+        updateSyncStatusBadge('⚠️ 로컬 저장 중(서버 연결 대기)', 'warn');
+        if (!silent) {
+          showToast('서버 전송에 실패했지만 로컬에 안전하게 저장되었어요.', 'warn');
+        }
+      }
+    }
+
+    function openSyncModal() {
+      document.getElementById('input-class-code').value = (state.syncConfig && state.syncConfig.classCode) || '';
+      document.getElementById('input-sync-endpoint').value = (state.syncConfig && state.syncConfig.endpointUrl) || '';
+      const modal = document.getElementById('sync-settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSyncModal() {
+      const modal = document.getElementById('sync-settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function setupEventListeners() {
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY && e.newValue) {
+          try {
+            const parsed = JSON.parse(e.newValue);
+            applyIncomingSharedSnapshot(parsed, 'merge', '다른 탭에서 변경된 전시장 내용이 동기화되었어요! ✨');
+          } catch (err) {
+            console.warn('storage 이벤트 파싱 오류:', err);
+          }
+        }
+      });
+
+      document.getElementById('select-active-viewer').addEventListener('change', (e) => {
+        state.activeViewerName = e.target.value;
+        document.getElementById('input-active-viewer').value = state.activeViewerName;
+        if (state.activeViewerName) {
+          document.getElementById('gb-author').value = state.activeViewerName;
+        }
+        saveState({ skipBroadcast: true });
+      });
+
+      document.getElementById('input-active-viewer').addEventListener('input', (e) => {
+        state.activeViewerName = e.target.value;
+        if (state.activeViewerName.trim()) {
+          document.getElementById('gb-author').value = state.activeViewerName.trim();
+        }
+        saveState({ skipBroadcast: true });
+      });
+
+      document.getElementById('btn-go-my-room').addEventListener('click', () => {
+        const targetName = (state.activeViewerName || '').trim();
+        if (!targetName) {
+          showToast('먼저 내 이름을 선택하거나 입력해주세요!', 'warn');
+          return;
+        }
+        const myRoom = state.rooms.find((r) => r.artistName === targetName);
+        if (!myRoom) {
+          showToast(`"${targetName}" 이름으로 등록된 전시장이 없어요. 새 작가 등록으로 만들어보세요!`, 'warn');
+          return;
+        }
+        state.currentRoomId = myRoom.id;
+        state.overviewOpen = false;
+        saveState({ skipBroadcast: true });
+        renderAll();
+        showToast(`${myRoom.artistName} 작가님의 전시장으로 이동했어요!`);
+      });
+
+      document.getElementById('btn-sync-settings').addEventListener('click', openSyncModal);
+      document.getElementById('btn-close-sync-modal').addEventListener('click', closeSyncModal);
+      document.getElementById('sync-settings-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'sync-settings-modal') closeSyncModal();
+      });
+
+      document.getElementById('sync-settings-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.syncConfig.classCode = document.getElementById('input-class-code').value.trim();
+        state.syncConfig.endpointUrl = document.getElementById('input-sync-endpoint').value.trim();
+        initBroadcastChannel();
+        saveState();
+        refreshSyncStatusIndicator();
+        closeSyncModal();
+        showToast('학급 동기화 설정이 저장되었어요! 🔗');
+        if (state.syncConfig.endpointUrl) {
+          pullSnapshotFromEndpoint(false);
+        }
+      });
+
+      document.getElementById('btn-sync-pull-now').addEventListener('click', () => {
+        state.syncConfig.classCode = document.getElementById('input-class-code').value.trim();
+        state.syncConfig.endpointUrl = document.getElementById('input-sync-endpoint').value.trim();
+        initBroadcastChannel();
+        saveState({ skipBroadcast: true });
+        pullSnapshotFromEndpoint(true);
+      });
+
+      document.getElementById('btn-sync-push-now').addEventListener('click', () => {
+        state.syncConfig.classCode = document.getElementById('input-class-code').value.trim();
+        state.syncConfig.endpointUrl = document.getElementById('input-sync-endpoint').value.trim();
+        initBroadcastChannel();
+        saveState({ skipBroadcast: true });
+        pushSnapshotToEndpoint(buildExportPayload(), false);
+      });
+
+      document.getElementById('btn-close-import-modal').addEventListener('click', closeImportModeModal);
+      document.getElementById('btn-cancel-import-modal').addEventListener('click', closeImportModeModal);
+      document.getElementById('import-mode-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'import-mode-modal') closeImportModeModal();
+      });
+
+      document.getElementById('btn-import-merge').addEventListener('click', () => {
+        if (!pendingImportData) return;
+        const dataToApply = pendingImportData;
+        closeImportModeModal();
+        stopCamera();
+        applyIncomingSharedSnapshot(
+          dataToApply,
+          'merge',
+          '기존 데이터와 파일 내용을 합쳤어요! 친구들의 작품과 방명록이 함께 보여요. 🤝'
+        );
+      });
+
+      document.getElementById('btn-import-overwrite').addEventListener('click', () => {
+        if (!pendingImportData) return;
+        const dataToApply = pendingImportData;
+        closeImportModeModal();
+        stopCamera();
+        applyIncomingSharedSnapshot(
+          dataToApply,
+          'overwrite',
+          '선택한 저장 파일 내용으로 전체 전시관을 불러왔어요! ⬆️'
+        );
+      });
+
       document.getElementById('btn-building-overview').addEventListener('click', () => {
         state.overviewOpen = true;
-        saveState();
+        saveState({ skipBroadcast: true });
         renderAll();
       });
 
@@ -2273,8 +2186,12 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      initBroadcastChannel();
       setupEventListeners();
       renderAll();
+      if (state.syncConfig && state.syncConfig.endpointUrl && state.syncConfig.endpointUrl.trim()) {
+        pullSnapshotFromEndpoint(false);
+      }
     });
   </script>
 </body>
