@@ -544,37 +544,47 @@
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <div>
           <span class="label" style="margin-bottom:2px;">교사 전용 안내</span>
-          <h2 style="margin:0;font-size:20px;font-weight:800;">우리 반 입장 QR코드</h2>
-          <p style="margin:4px 0 0;font-size:13px;color:var(--ink-sub);">우리 반 학생들만 입장할 수 있는 학급 QR코드입니다. 학생이 중간에 튕기거나 새로고침해도 같은 QR/코드로 다시 들어오면 저장된 방이 그대로 이어집니다.</p>
+          <h2 style="margin:0;font-size:20px;font-weight:800;">우리 반 학급 코드 & 입장 QR코드</h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--ink-sub);">원하는 학급 코드를 직접 입력해 만들면 학생 입장용 QR코드가 즉시 생성됩니다. 학생이 QR로 접속하면 상단에 교사 화면 버튼이 보이지 않으며, 튕겨도 같은 코드로 다시 들어오면 저장된 방이 그대로 이어집니다.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="btn-new-class-code" type="button" class="btn">🔄 새 반 코드 만들기</button>
+          <button id="btn-new-class-code" type="button" class="btn">🎲 랜덤 코드</button>
           <button id="btn-teacher-reset" type="button" class="btn btn-danger">🗑️ 전체 초기화</button>
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:center;margin-top:8px;">
+      <form id="teacher-code-form" style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;background:var(--bg-soft);border:2px solid var(--border-warm);border-radius:16px;padding:12px 14px;">
+        <div style="flex:1;min-width:200px;">
+          <label for="teacher-custom-code-input" class="label">학급 코드 직접 만들기 (영문/숫자/한글 가능)</label>
+          <input id="teacher-custom-code-input" type="text" maxlength="20" placeholder="예: 3학년2반 또는 ART-302" class="input" required />
+        </div>
+        <button type="submit" class="btn btn-green">✨ 학급 코드 만들고 QR 띄우기</button>
+      </form>
+
+      <div id="teacher-qr-section" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:center;margin-top:8px;">
         <div style="display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--bg-soft);border:2px solid var(--border-warm);border-radius:18px;padding:16px;">
           <canvas id="teacher-qr-canvas" width="210" height="210" style="border:2px solid var(--border-warm);border-radius:14px;background:#ffffff;"></canvas>
-          <div style="font-size:13px;font-weight:800;">입장 코드: <span id="teacher-join-code" style="color:var(--accent-green-dark);font-size:16px;"></span></div>
+          <div style="font-size:13px;font-weight:800;">현재 학급 코드: <span id="teacher-join-code" style="color:var(--accent-green-dark);font-size:16px;"></span></div>
+          <div id="teacher-join-url-preview" style="font-size:11px;color:var(--ink-sub);word-break:break-all;text-align:center;"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
             <button id="btn-copy-join-code" type="button" class="btn">📋 코드 복사</button>
+            <button id="btn-copy-join-link" type="button" class="btn">🔗 접속 링크 복사</button>
             <button id="btn-save-teacher-qr" type="button" class="btn">🖼️ QR 저장</button>
           </div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:10px;">
           <div class="guest-note">
-            <div style="font-weight:800;font-size:13px;margin-bottom:4px;">1. 교사 화면에서 QR 띄우기</div>
-            <div style="font-size:12.5px;color:var(--ink-sub);">우리 반 입장 QR 또는 6자리 입장 코드를 칠판·화면으로 보여주세요.</div>
+            <div style="font-weight:800;font-size:13px;margin-bottom:4px;">1. 교사 화면에서 학급 코드 & QR 띄우기</div>
+            <div style="font-size:12.5px;color:var(--ink-sub);">학급 코드를 입력하면 학생 접속 링크가 담긴 QR코드가 바로 생성됩니다.</div>
           </div>
           <div class="guest-note">
-            <div style="font-weight:800;font-size:13px;margin-bottom:4px;">2. 학생 화면에서 입장 & 작가 등록</div>
-            <div style="font-size:12.5px;color:var(--ink-sub);">학생이 입장하면 내 캐릭터와 방을 꾸미고 작품을 걸 수 있으며, 다른 친구들의 전시관과 방명록도 함께 볼 수 있습니다.</div>
+            <div style="font-weight:800;font-size:13px;margin-bottom:4px;">2. 학생은 QR 접속 시 교사 메뉴 숨김</div>
+            <div style="font-size:12.5px;color:var(--ink-sub);">QR로 접속한 학생 화면에는 상단의 [👩‍🏫 교사 화면] 버튼이 나타나지 않아 학생 전용으로 깔끔하게 이용할 수 있습니다.</div>
           </div>
           <div class="guest-note">
             <div style="font-weight:800;font-size:13px;margin-bottom:4px;">3. 튕겨도 자동 복원</div>
-            <div style="font-size:12.5px;color:var(--ink-sub);">모든 변경 사항이 자동 저장되므로 실수로 창이 닫혀도 다시 입장하면 내 작품과 방명록이 그대로 복원됩니다.</div>
+            <div style="font-size:12.5px;color:var(--ink-sub);">모든 변경 사항이 자동 저장되므로 창이 닫혀도 다시 QR/학급 코드로 들어오면 내 작품과 방명록이 그대로 복원됩니다.</div>
           </div>
         </div>
       </div>
@@ -889,9 +899,18 @@
     }
 
     function buildClassInvitePayload(classCode) {
+      const code = String(classCode || '').trim().toUpperCase();
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('class', code);
+        url.searchParams.set('mode', 'student');
+        if (url.protocol === 'http:' || url.protocol === 'https:') {
+          return url.toString();
+        }
+      } catch (_) {}
       return JSON.stringify({
         type: 'our_class_museum_invite',
-        classCode: String(classCode || '').trim().toUpperCase()
+        classCode: code
       });
     }
 
@@ -899,20 +918,42 @@
       const trimmed = String(rawText || '').trim();
       if (!trimmed) return '';
       try {
+        const url = new URL(trimmed);
+        const paramCode = url.searchParams.get('class');
+        if (paramCode) return String(paramCode).trim().toUpperCase();
+      } catch (_) {}
+      try {
         const parsed = JSON.parse(trimmed);
         if (parsed && parsed.classCode) return String(parsed.classCode).trim().toUpperCase();
       } catch (_) {}
       return trimmed.toUpperCase();
     }
 
+    function getUrlEntryParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlClass = params.get('class');
+        const urlMode = params.get('mode');
+        return {
+          classCode: urlClass ? String(urlClass).trim().toUpperCase() : '',
+          isStudentLink: Boolean(urlClass) || urlMode === 'student'
+        };
+      } catch (_) {
+        return { classCode: '', isStudentLink: false };
+      }
+    }
+
     function loadData() {
+      const urlInfo = getUrlEntryParams();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
+          const initialCode = urlInfo.classCode || '';
           return {
-            classCode: generateClassCode(),
-            role: 'student', // 'teacher' | 'student'
-            studentVerified: false,
+            classCode: initialCode,
+            role: 'student',
+            studentLocked: urlInfo.isStudentLink,
+            studentVerified: Boolean(urlInfo.classCode),
             rooms: [],
             activeRoomId: null,
             lastArtistName: '',
@@ -924,10 +965,18 @@
         const activeRoomId = rooms.some((r) => r.id === parsed.activeRoomId)
           ? parsed.activeRoomId
           : (rooms[0] ? rooms[0].id : null);
+        const savedCode = String(parsed.classCode || '').trim().toUpperCase();
+        const effectiveCode = urlInfo.classCode || savedCode;
+        const studentLocked = urlInfo.isStudentLink || Boolean(parsed.studentLocked);
+        const studentVerified = urlInfo.classCode
+          ? true
+          : Boolean(parsed.studentVerified && effectiveCode);
+
         return {
-          classCode: String(parsed.classCode || generateClassCode()).toUpperCase(),
-          role: parsed.role === 'teacher' ? 'teacher' : 'student',
-          studentVerified: Boolean(parsed.studentVerified),
+          classCode: effectiveCode,
+          role: studentLocked ? 'student' : (parsed.role === 'teacher' ? 'teacher' : 'student'),
+          studentLocked,
+          studentVerified,
           rooms,
           activeRoomId,
           lastArtistName: String(parsed.lastArtistName || ''),
@@ -935,9 +984,10 @@
         };
       } catch (_) {
         return {
-          classCode: generateClassCode(),
+          classCode: urlInfo.classCode || '',
           role: 'student',
-          studentVerified: false,
+          studentLocked: urlInfo.isStudentLink,
+          studentVerified: Boolean(urlInfo.classCode),
           rooms: [],
           activeRoomId: null,
           lastArtistName: '',
@@ -1280,7 +1330,12 @@
       const roomEl = document.getElementById('room-view');
       const backBtn = document.getElementById('btn-back-room');
 
-      const isTeacher = appState.role === 'teacher';
+      // QR로 접속한 학생(또는 학생 전용 모드)일 경우 상단 배너에서 교사 화면 버튼을 완전히 숨김
+      const hideTeacherButton = Boolean(appState.studentLocked);
+      teacherBtn.classList.toggle('hidden', hideTeacherButton);
+      studentBtn.classList.toggle('hidden', hideTeacherButton);
+
+      const isTeacher = !hideTeacherButton && appState.role === 'teacher';
       teacherBtn.classList.toggle('btn-yellow', isTeacher);
       studentBtn.classList.toggle('btn-green', !isTeacher);
 
@@ -1302,7 +1357,7 @@
         overviewEl.classList.add('hidden');
         roomEl.classList.add('hidden');
         const codeInput = document.getElementById('student-code-input');
-        if (document.activeElement !== codeInput && !codeInput.value) {
+        if (document.activeElement !== codeInput && !codeInput.value && appState.classCode) {
           codeInput.value = appState.classCode;
         }
         return;
@@ -1324,8 +1379,25 @@
     }
 
     function renderTeacherScreen() {
-      document.getElementById('teacher-join-code').textContent = appState.classCode;
-      drawQr(document.getElementById('teacher-qr-canvas'), buildClassInvitePayload(appState.classCode));
+      const qrSection = document.getElementById('teacher-qr-section');
+      const customInput = document.getElementById('teacher-custom-code-input');
+      if (document.activeElement !== customInput && !customInput.value && appState.classCode) {
+        customInput.value = appState.classCode;
+      }
+
+      if (!appState.classCode) {
+        qrSection.classList.add('hidden');
+      } else {
+        qrSection.classList.remove('hidden');
+        const invitePayload = buildClassInvitePayload(appState.classCode);
+        document.getElementById('teacher-join-code').textContent = appState.classCode;
+        const urlPreview = document.getElementById('teacher-join-url-preview');
+        if (urlPreview) {
+          urlPreview.textContent = invitePayload.startsWith('http') ? invitePayload : '';
+        }
+        drawQr(document.getElementById('teacher-qr-canvas'), invitePayload);
+      }
+
       document.getElementById('teacher-room-count').textContent = String(appState.rooms.length);
 
       const list = document.getElementById('teacher-rooms-list');
@@ -1581,6 +1653,7 @@
       };
 
       on('btn-mode-teacher', 'click', () => {
+        if (appState.studentLocked) return;
         appState.role = 'teacher';
         saveData(false);
         render();
@@ -1592,17 +1665,34 @@
         render();
       });
 
+      on('teacher-code-form', 'submit', (e) => {
+        e.preventDefault();
+        const raw = document.getElementById('teacher-custom-code-input').value.trim();
+        if (!raw) {
+          toast('만들 학급 코드를 입력해주세요!');
+          return;
+        }
+        appState.classCode = raw.toUpperCase();
+        saveData(true);
+        render();
+        toast('학급 코드 [' + appState.classCode + '] QR코드가 생성되었어요!');
+      });
+
       on('btn-student-enter', 'click', () => {
         const entered = extractClassCode(document.getElementById('student-code-input').value);
         if (!entered) {
           toast('우리 반 입장 코드를 입력해주세요!');
           return;
         }
-        if (entered !== appState.classCode) {
+        if (appState.classCode && entered !== appState.classCode) {
           toast('우리 반 코드가 아니에요. 선생님 화면의 코드를 확인해주세요!');
           return;
         }
+        if (!appState.classCode) {
+          appState.classCode = entered;
+        }
         appState.studentVerified = true;
+        appState.studentLocked = true;
         appState.role = 'student';
         if (!appState.activeRoomId && appState.lastArtistName) {
           const matched = appState.rooms.find((r) => r.artistName === appState.lastArtistName);
@@ -1618,7 +1708,7 @@
 
       on('btn-new-class-code', 'click', () => {
         appState.classCode = generateClassCode();
-        appState.studentVerified = false;
+        document.getElementById('teacher-custom-code-input').value = appState.classCode;
         saveData(true);
         render();
         toast('새 반 입장 QR코드가 만들어졌어요!');
@@ -1635,13 +1725,27 @@
       });
 
       on('btn-copy-join-code', 'click', () => {
+        if (!appState.classCode) return;
         const ta = document.createElement('textarea');
         ta.value = appState.classCode;
         document.body.appendChild(ta);
         ta.select();
         try {
           document.execCommand('copy');
-          toast('입장 코드가 복사되었어요!');
+          toast('학급 코드가 복사되었어요!');
+        } catch (_) {}
+        ta.remove();
+      });
+
+      on('btn-copy-join-link', 'click', () => {
+        if (!appState.classCode) return;
+        const ta = document.createElement('textarea');
+        ta.value = buildClassInvitePayload(appState.classCode);
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          toast('학생 접속 링크가 복사되었어요!');
         } catch (_) {}
         ta.remove();
       });
